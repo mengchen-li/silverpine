@@ -956,7 +956,7 @@
     if (CL.unsubT) CL.unsubT();
     CL.unsub = CL.db.doc("classes/" + CL.code).onSnapshot((s) => {
       const d = s.exists ? s.data() : {};
-      CL.open = +d.open || 0; CL.show = d.show == null ? -1 : +d.show; CL.spot = d.spot || []; eyesUp(!!d.eyes);
+      CL.open = +d.open || 0; CL.show = d.show == null ? -1 : +d.show; CL.spot = d.spot || []; CL.demo = !!d.demo; eyesUp(!!d.eyes);
       if (CL.onOpen) CL.onOpen(); if (CL.onBoard) CL.onBoard();
     }, () => {});
     CL.unsubT = CL.db.collection("teams").where("cls", "==", CL.code).onSnapshot((q) => {
@@ -1139,10 +1139,21 @@
 
   /* ---------------- "eyes on me": the teacher pauses every screen ---------------- */
   function eyesUp(on) {
+    CL.eyes = !!on;
     let e = $("eyesov");
-    if (!e) { e = document.createElement("div"); e.id = "eyesov"; e.hidden = true; e.innerHTML = '<div class="eyesin"><div class="eyesicon" aria-hidden="true">👀</div><h2>Eyes on your teacher</h2><p>Hands off the keyboard for a moment. Your work is saved.</p></div>'; $("app").appendChild(e); }
-    e.hidden = !on;
+    if (!e) {
+      e = document.createElement("div"); e.id = "eyesov"; e.hidden = true;
+      e.innerHTML = '<div class="eyesin"><div class="eyesicon" aria-hidden="true">👀</div><h2>Eyes on your teacher</h2><p>Hands off the keyboard for a moment. Your work is saved.</p><p class="eyesnote">Your teacher will give your screen back when the discussion starts.</p><button type="button" class="btn small" id="eyesRel" hidden>I’m trying this out: give my screen back</button></div>';
+      $("app").appendChild(e);
+      $("eyesRel").addEventListener("click", () => { if (CL.db && CL.code) CL.db.doc("classes/" + CL.code).update({ eyes: false }).catch(() => {}); e.hidden = true; });
+    }
+    // The teacher's own Class view is never covered.
+    const tv = document.getElementById("teach"), teacherOpen = !!(tv && !tv.hidden);
+    e.hidden = !on || teacherOpen;
+    // In the practice class or presenter mode, someone trying the page alone can release it themselves.
+    $("eyesRel").hidden = !(CL.demo || window.SP_PREVIEW || /[?&]demo=1/.test(location.search) || location.hash === "#demo");
   }
+  setInterval(() => { if (CL.eyes) eyesUp(true); }, 500);
 
   /* ---------------- ending ---------------- */
   function corkboard() {
