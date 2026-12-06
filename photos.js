@@ -111,7 +111,7 @@
       marks: [[25, 11, "Short ear tufts"], [17, 38, "Plain cat-like face, short ruff"], [15, 86, "Smaller paws"], [21, 70, "Shorter legs, with black bars"], [93, 16, "Longer tail: black on top, white underneath, with bands"], [78, 66, "Tawny or brown coat with bold spots"]],
       more: ["Eats rabbits, rodents, birds, even deer", "Common across most of the U.S.", "Struggles in deep snow"] },
     deer: { f: "photos/deer_doe.jpg", alt: "White-tailed deer doe and fawn", name: "White-tailed deer", latin: "Odocoileus virginianus",
-      marks: [], more: ["Long thin legs and hooves", "Reddish coat in summer; fawns are spotted", "White under the tail", "The most common visitor on our cameras"] }
+      marks: [], more: ["Long thin legs and hooves", "Reddish coat in summer; fawns are spotted", "White under the tail", "The most common visitor on our cameras", "Not a cat. If one turns up in your photos, mark it Not a cat."] }
   };
   function guide(kind, o) {
     o = o || {};

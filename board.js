@@ -34,7 +34,7 @@
   /* What the teacher does while teams work on each part. Indexed by part number (1–4). */
   var WORK = {
     1: { min: 20, where: "Walk the room. Start with any raised hand, then visit every team once before anyone reaches the discussion screen.",
-      look: ["Every teammate labels at least two photos and names the field mark out loud.", "Teams that pick only the clearest lynx photos. Don't correct them: this is the mistake the lesson is built on.", "Teams arguing about a label. That's good: ask Dr. Okafor's question, “Which field mark did you use?”"],
+      look: ["Every teammate labels at least two photos and names the field mark out loud.", "Teams that pick only the clearest lynx photos. Don't correct them: this is the mistake the lesson is built on.", "Teams arguing about a label. That's good: ask Dr. Okafor's question, “Which field mark did you use?”", "A team that labels a deer or an empty frame as a cat. Ask: “What is Field Kit for?” It tells lynx from bobcat, so photos with no cat are marked Not a cat."],
       ask: ["Why did you choose these photos and not others?", "Before you train: which bar do you think will grow biggest? Write it down."] },
     2: { min: 5, where: "Stand where you can see most screens. This part is short; your job is to read guesses and pick the two teams to star.",
       look: ["Teams whose Field Kit missed lynx on new photos. Ask them to write a guess even if they're unsure.", "A team that met its goal and a team that didn't, with different training photos. Those are your starred pair for the next discussion."],
@@ -86,7 +86,7 @@
     var c = t.keysC ? tally(t.keysC) : (t.comp1 || { sl: 0, ul: 0, sb: 0, ub: 0 }), k = t.card || {}, a = t.audit, vs = t.vers || [];
     var blank = function (s, ph) { return s ? esc(s) : '<span class="fkph">' + esc(ph) + "</span>"; };
     return '<article class="fkcard' + (o.small ? " small" : "") + '"><header><div><div class="fkk">Field Kit card · Silver Pine wildlife program</div><h3>' + esc(t.name || "Our team") + '</h3></div><div class="fkstamp">v' + esc(t.chosen || "0.1") + "<small>in use</small></div></header>" +
-      '<div class="fkjob"><b>Job:</b> sort trail-camera photos into lynx or bobcat. A person checks every photo it flags.</div>' +
+      '<div class="fkjob"><b>Job:</b> tell lynx from bobcat in photos of wild cats. Photos with no wild cat are set aside first. A person checks every photo it flags.</div>' +
       '<div class="fkgrid"><section><h4>1 · Our goal</h4><p>' + (t.goal ? "Find at least " + t.goal.find + " of 5 lynx, at most " + t.goal.fa + " false alarm" + (t.goal.fa === 1 ? "" : "s") : "?") + "</p></section>" +
       '<section><h4>2 · What it learned from</h4><table class="fkt"><tr><th></th><th>snow</th><th>no snow</th></tr><tr><th>Lynx</th><td>' + c.sl + "</td><td>" + c.ul + "</td></tr><tr><th>Bobcat</th><td>" + c.sb + "</td><td>" + c.ub + "</td></tr></table></section>" +
       '<section><h4>3 · Our audit</h4><p>' + blank(a && a.text, "Write what you tested and what happened.") + (a && a.total ? ' <span class="fkn">(' + a.right + " of " + a.total + " test photos right)</span>" : "") + "</p></section>" +

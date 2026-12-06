@@ -292,9 +292,9 @@
       [50, 50, 1.12, "", "This is Silver Pine National Park, high in the northern mountains.", 4200],
       [42, 20, 1.9, "road", "Route 9 runs along the park\u2019s northern edge. The county wants to widen it into a busy four-lane highway.", 5600],
       [55, 30, 1.6, "road", "Animals cross that road to get from one part of the forest to another. A wider, faster road would cut the forest in two, and more animals would be hit by cars.", 6800],
-      [72, 36, 1.8, "lynx", "One animal matters most here: the Canada lynx. In the United States it is a threatened species, protected by law. The last lynx anyone confirmed in Silver Pine was caught on this camera in 2019.", 7600],
-      [47, 36, 1.45, "cams", "If lynx still live here, the road plan has to protect them, for example with a safe crossing over the highway. The county votes this winter, so the rangers need to know soon.", 7200],
-      [50, 50, 1.0, "", "Their trail cameras have taken thousands of photos. Somewhere in them is the answer: are Canada lynx still here?", 6000]
+      [72, 36, 1.8, "lynx", "One animal matters most here: the Canada lynx. In the United States it is a threatened species, protected by law. In 2019, this camera caught the first lynx anyone had confirmed in Silver Pine.", 7600],
+      [47, 36, 1.45, "cams", "Since then, lynx have turned up now and then. To protect them, the road plan needs a safe crossing over the highway, in the place where lynx really cross. The county votes this winter, so the rangers need to know soon.", 7200],
+      [50, 50, 1.0, "", "Their trail cameras have taken thousands of photos. Somewhere in them is the answer: where do the lynx cross the road?", 6000]
     ];
     let i = 0, timer = null, over = false;
     const finish = () => { if (over) return; over = true; clearTimeout(timer); el.onclick = null; el.classList.remove("intro", "road", "cams", "lynx"); $("stCap").innerHTML = ""; cam(50, 50, 1.04); introDone = true; done(); };
@@ -314,7 +314,7 @@
     CL.onOpen = null;
     if (!introDone && !calm()) return runIntro(titleScreen);
     introDone = true;
-    startShell('<div class="eyebrow">A classroom activity about how machines learn</div><h1 class="sth1">Silver Pine</h1><p class="stlead">The county may widen Route 9 through the park. Canada lynx are a threatened species, so if they still live here, the road plan has to protect them. The rangers have thousands of trail-camera photos to check, far too many to look through by hand. <b>Your team will build Field Kit</b>, a program that learns from photos you choose to tell a lynx from a bobcat, and find out what it really learns.</p><p class="stmeta">Grades 6–8 · teams of 2–3 at one device · two class periods</p>' +
+    startShell('<div class="eyebrow">A classroom activity about how machines learn</div><h1 class="sth1">Silver Pine</h1><p class="stlead">The county may widen Route 9 through the park. Canada lynx are a threatened species, and they live in this park, so the road plan has to protect them. The rangers have thousands of trail-camera photos to check, far too many to look through by hand. <b>Your team will build Field Kit</b>, a program that learns from photos you choose to tell a lynx from a bobcat, and find out what it really learns.</p><p class="stmeta">Grades 6–8 · teams of 2–3 at one device · two class periods</p>' +
       '<div class="stjoin" id="stJoin"></div><div class="stacts"><span id="stTeach"></span></div>');
     const joinRow = () => {
       const r = $("stJoin"); if (!r) return;
@@ -381,8 +381,8 @@
           { label: "What's in the thermos?", then: [say("mari", "That's Big Bertha. Coffee before noon, cocoa after four. Rules are rules.")] }
         ] },
         say("mari", "You picked an important summer, {name}. See the flyer on the board? The county votes in December on widening Route 9."),
-        say("mari", "Route 9 runs right along our north ridge. If Canada lynx still live up there, a wider highway could cut their home in half."),
-        say("mari", "Lynx are a threatened species. If we can show they live here, the road plan has to change. The team's inside. Come on.")
+        say("mari", "Route 9 runs right along our north ridge. Lynx use that ridge, and a wider highway could cut their home in half."),
+        say("mari", "Lynx are a threatened species. If we can show where they live and cross, the road plan has to change. The team's inside. Come on.")
       ], "Mari at the trailhead", () => go("station", {}, stationArrive));
       return run([say("mari", idle("mari"))], "Mari");
     },
@@ -407,17 +407,18 @@
     if (G.q === "meet") {
       return run([
         say("okafor", "Hi, {name}. I'm Dr. Ada Okafor. I study the animals in this park, mostly the ones nobody gets to see."),
-        say("okafor", "That photo on the corkboard is Juniper. February 2019, camera SP-21. She's the last lynx anyone has confirmed in Silver Pine."),
-        say("sam", "And nobody has seen her since. I'm Sam, by the way. Park tech. I fix the cameras, the radios, and sometimes the coffee maker."),
-        say("mari", "The county will want proof, not stories. If lynx still live here, we need photos."),
+        say("okafor", "That photo on the corkboard is Juniper. February 2019, camera SP-21. She was the first lynx anyone confirmed in Silver Pine."),
+        say("sam", "Since then we've caught a lynx now and then, mostly in winter. I'm Sam, by the way. Park tech. I fix the cameras, the radios, and sometimes the coffee maker."),
+        say("mari", "The county won't change a road plan for one old photo. It wants to know where lynx cross Route 9, and how often."),
         say("okafor", "We have forty trail cameras out there. Whenever something moves in front of one, it takes a picture."),
-        say("sam", "Which adds up to about ten thousand photos a month. Mostly wind, leaves, and a lot of deer."),
+        say("sam", "Which adds up to more than a hundred thousand photos a month. Mostly wind, leaves, and a lot of deer."),
         { t: "choice", prompt: "Ask about the photos.", options: [
-          { label: "Ten thousand? Who looks at all of them?", then: [say("sam", "Right now, volunteers. Walt has looked at more than six hundred photos this summer. He's seventy-eight and says his eyes are \"officially retired.\""), say("sam", "So I've been building a program to help. It's called Field Kit.")] },
+          { label: "Who looks at all of them?", then: [say("sam", "Nobody could. So I've been building a program to sort them. It's called Field Kit.")] },
           { label: "Can't a computer sort them?", then: [say("sam", "That's the plan. I've been building one. It's called Field Kit.")] }
         ] },
-        say("sam", "Field Kit is a program that learns to sort photos: empty, deer, bobcat, or lynx. This is version 0.3. I call it Trail Mix."),
-        say("okafor", "It learns from photos that people have already sorted. And this month's photos are still sitting out in the cameras."),
+        say("sam", "Field Kit already throws out the easy ones: empty frames, deer, cars on the road. They look nothing like a wild cat."),
+        say("okafor", "The hard part is the cats. Lynx and bobcats look a lot alike, and right now I check every one myself."),
+        say("okafor", "To learn that, Field Kit needs photos that people have already sorted. And this month's photos are still sitting out in the cameras."),
         say("mari", "I swapped the cards in three north-ridge cameras this morning: SP-07 at Fern Hollow, SP-12 at the Route 9 culvert, and SP-21 at Pika Rocks."),
         say("mari", "SP-21 is up high. There's still snow in the shade up there, even in July."),
         say("sam", "Let's see what they caught. {name}, want to load them?")
@@ -459,15 +460,15 @@
     setQuest("learn", 1);
     run([
       say("sam", "SP-07: 3,412 photos. SP-12: 2,980. SP-21: 3,861. That's 10,253 photos from one month and three cameras."),
-      say("sam", "My sorting program already threw out the empty frames and the deer. It's good at that. That leaves thirteen photos of wild cats."),
-      say("okafor", "And that's the part no program here can do yet: lynx or bobcat? They're cousins, and they look a lot alike."),
-      say("okafor", "Thirteen this month. But we have forty cameras and six years of archive. I can't check every cat by hand forever."),
-      say("sam", "So we build a program that can. Meet Field Kit, version 0.1. Right now it knows exactly nothing."),
+      say("sam", "Field Kit already threw out the empty frames and the deer. That leaves thirteen photos of wild cats."),
+      say("okafor", "I'll check these thirteen myself, so we'll know which ones are lynx. That makes them a good first test."),
+      say("okafor", "If Field Kit passes, it gets the rest of the summer from all forty cameras. That's about three hundred fifty cat photos."),
+      say("sam", "Now we teach Field Kit the hard part: lynx or bobcat. This is version 0.1, and right now it knows nothing about it."),
       say("sam", "It learns from examples. Show it photos with the right answers, and it works out the difference by itself."),
       say("okafor", "Which means somebody has to know the difference first. {name}, can you tell a lynx from a bobcat?"),
       say("okafor", "Most people can't tell a lynx from a bobcat. Here's a cheat sheet you can use when you label."),
       kitStep("learn"),
-      say("okafor", "Before we build anything: what do you need Field Kit to do? Your team decides what counts as good enough."),
+      say("okafor", "Before we start: what do you need Field Kit to do? Your team decides what counts as good enough."),
       kitStep("goal"),
       say("okafor", "Now the part that matters most. Field Kit learns only from the photos you give it. Our archive has six years of them. You choose."),
       { t: "word", k: "label" }, { t: "word", k: "trainingdata" },
@@ -516,7 +517,8 @@
       checkpoint(3),
       { t: "fn", f: () => setQuest("find", 4) },
       say("sam", "One more thing. Field Kit doesn't only say lynx or bobcat. It also says how sure it is."),
-      say("okafor", "This month it's thirteen photos. This winter it'll be thousands. So we need a rule: which photos come to me to check?"),
+      say("sam", "And I've loaded the rest of the summer from all forty cameras. Three hundred fifty cat photos. Nobody has checked them yet."),
+      say("okafor", "I can't check all of them. So we need a rule: which photos come to me?"),
       { t: "word", k: "confidence" }, { t: "word", k: "threshold" },
       kitStep("use"),
       kitStep("check"),
@@ -569,12 +571,22 @@
   const ARCHIVE = [["lynx_white", "SP-21", "2021-02-03 03:41:12", 14], ["bob_lawn", "SP-07", "2021-06-19 14:22:05", 74], ["lynx_rocks", "SP-21", "2021-08-22 06:58:03", 54], ["deer_snow2", "SP-12", "2021-12-28 09:12:40", 21], ["lynx_walk", "SP-21", "2022-01-18 07:55:31", 9], ["bob_ledge", "SP-12", "2022-05-30 09:10:44", 61], ["bob_flowers", "SP-07", "2022-07-04 16:05:09", 77], ["bob_rock", "SP-21", "2022-12-09 10:22:31", 18], ["lynx_ice", "SP-21", "2023-03-02 11:31:50", 22], ["deer_doe", "SP-07", "2023-06-02 06:31:18", 63], ["lynx_log", "SP-07", "2023-07-14 05:40:12", 50], ["bob_pounce", "SP-07", "2023-08-08 08:17:36", 68], ["bob_forest", "SP-12", "2023-09-12 19:48:02", 55], ["bob_snowrock", "SP-12", "2024-01-30 13:37:10", 20], ["lynx_snow", "SP-12", "2024-02-11 05:02:27", 12], ["bob_grass", "SP-07", "2024-06-25 12:02:51", 79], ["bob_log", "SP-12", "2025-07-21 12:40:13", 72]].map(mk("Silver Pine archive"));
   const NORTH = [["lynx_road", "NR-07", "2025-07-02 19:15:48", 63], ["lynx_face", "NR-09", "2025-07-23 08:20:37", 58], ["lynx_autumn", "NR-11", "2025-10-03 17:44:26", 44]].map(mk("North Ridge Research Station"));
   const COUNTY = [["bob_face", "RT9-01", "2025-01-09 08:03:55", 15], ["bob_snowwalk", "RT9-05", "2025-02-02 09:41:07", 12], ["bob_gray", "RT9-04", "2025-02-17 07:12:44", 9]].map(mk("County road cameras"));
-  const SOURCES = [["Silver Pine archive", ARCHIVE, "Our own cameras, 2021–2025."], ["North Ridge Research Station", NORTH, "A partner station one valley over. They survey in summer."], ["County road cameras", COUNTY, "Cameras along Route 9. They run all winter."]];
+  const SOURCES = [["Silver Pine archive", ARCHIVE, "Our own cameras, 2021–2025. Sam pulled these from six years of photos."], ["North Ridge Research Station", NORTH, "A partner station one valley over. They survey in summer."], ["County road cameras", COUNTY, "Cameras along Route 9. They run all winter."]];
   const ALLP = {}; ARCHIVE.concat(NORTH, COUNTY).forEach((p) => { ALLP[p.key] = p; });
   const JULY = [["bob_stump", "SP-07", "07-03 15:22:10", 71], ["lynx_branch", "SP-21", "07-08 06:41:55", 52], ["bob_cam", "SP-12", "07-09 22:14:03", 55], ["bob_tall", "SP-07", "07-12 10:02:47", 66], ["lynx_grass", "SP-07", "07-14 05:50:19", 49], ["bob_road", "SP-12", "07-15 18:31:40", 70], ["lynx_fireweed", "SP-12", "07-18 07:12:08", 57], ["bob_prey", "SP-07", "07-20 23:47:55", 53], ["bob_sky", "SP-21", "07-22 13:05:31", 68], ["lynx_gravel", "SP-12", "07-24 06:08:22", 51], ["lynx_cam", "SP-21", "07-26 20:52:09", 61], ["bob_ir", "SP-12", "07-28 03:09:14", 47], ["lynx_kits", "SP-21", "07-29 02:14:41", 46, true]].map((r) => photo(r[0], { cam: r[1], stamp: "2026-" + r[2], temp: r[3], night: r[4] }));
   const JUL_CAM = JULY.find((p) => p.key === "lynx_cam"), JUL_KITS = JULY.find((p) => p.key === "lynx_kits");
   const GROWN = JULY.filter((p) => p.cls === 3 && p.key !== "lynx_kits"), JBOB = JULY.filter((p) => p.cls === 2);
   const isLynx = (p) => p.cls === 3, isCat = (p) => p.cls >= 2, isSnow = (p) => PH.feat(p.key)[0] > 0.3;
+
+  // The rest of the summer: 350 cat photos from all forty cameras, which nobody has checked yet.
+  // Students only see the thirteen July photos. These are measurement rows made from the July photos with
+  // small changes (seeded, so every class gets the same set), and Field Kit scores them in the cut-off step.
+  const SUMMER = (() => {
+    const r = SP.rng(4242), out = [], jit = (v, a) => Math.max(0, Math.min(1, v + (r() * 2 - 1) * a));
+    const make = (p, n) => { const f = PH.feat(p.key); for (let k = 0; k < n; k++) out.push({ lynx: p.cls === 3, x: [jit(f[0], 0.05), jit(f[1], 0.2), r() < 0.35 ? 1 : 0].concat(f.slice(3).map((v) => jit(v, 0.07))) }); };
+    JULY.forEach((p) => { if (p.key === "lynx_kits") return; make(p, p.cls === 3 ? 14 : 40); });
+    return out;
+  })();
   const sure = (pr) => Math.min(99, pr >= 0.5 ? Math.round(pr * 100) : Math.round((1 - pr) * 100));
   const verdict = (pr) => (pr >= 0.5 ? "Lynx" : "Bobcat") + ", " + sure(pr) + "% sure";
   const dateOf = (p) => p.archive ? "archive" : p.stamp.slice(0, 10);
@@ -634,7 +646,7 @@
   function kitGoal() {
     G.goal = G.goal || { find: null, fa: null };
     const seg2 = (k, opts) => '<div class="gopts" data-k="' + k + '">' + opts.map((o) => '<button type="button" class="choice" data-v="' + o[0] + '" aria-pressed="' + (G.goal[k] === o[0]) + '">' + o[1] + "</button>").join("") + "</div>";
-    body('<div><h2 class="kh">What should Field Kit be able to do?</h2><p class="kp">This month there are thirteen cat photos. This winter there will be thousands, and nobody will look at most of them. Before you build anything, decide what “good enough” means. You’ll judge your own Field Kit against it.</p></div>' + ptalk("Talk about what matters more for Silver Pine: catching every lynx, or not bothering Dr. Okafor with bobcats.") + '<div class="split"><div class="card"><h3>Lynx it must find</h3><p class="kp" style="font-size:14.5px">In a month with five lynx photos, Field Kit should find at least…</p>' + seg2("find", [[3, "3 of 5. Most of them is fine."], [4, "4 of 5. Almost all."], [5, "All 5. Never miss one."]]) + '</div><div class="card"><h3>False alarms allowed</h3><p class="kp" style="font-size:14.5px">In a month with seven bobcat photos, it may call at most…</p>' + seg2("fa", [[0, "0 bobcats a lynx."], [1, "1 bobcat a lynx."], [2, "2 bobcats a lynx."]]) + "</div></div>");
+    body('<div><h2 class="kh">What should Field Kit be able to do?</h2><p class="kp">Dr. Okafor checks every cat photo herself, close to two hundred a month. Field Kit should help her. Before you build anything, decide what “good enough” means. You’ll judge your own Field Kit against it.</p></div>' + ptalk("Talk about what matters more for Silver Pine: catching every lynx, or not bothering Dr. Okafor with bobcats.") + '<div class="split"><div class="card"><h3>Lynx it must find</h3><p class="kp" style="font-size:14.5px">In a month with five lynx photos, Field Kit should find at least…</p>' + seg2("find", [[3, "3 of 5. Most of them is fine."], [4, "4 of 5. Almost all."], [5, "All 5. Never miss one."]]) + '</div><div class="card"><h3>False alarms allowed</h3><p class="kp" style="font-size:14.5px">In a month with seven bobcat photos, it may call at most…</p>' + seg2("fa", [[0, "0 bobcats a lynx."], [1, "1 bobcat a lynx."], [2, "2 bobcats a lynx."]]) + "</div></div>");
     document.querySelectorAll(".gopts").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { G.goal[g.dataset.k] = +b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); })));
     nextBtn("This is our goal", () => { if (G.goal.find == null || G.goal.fa == null) { $("kHint").textContent = "Pick one of each."; $("kHint").className = "hint err"; return; } closeKit(); });
   }
@@ -645,7 +657,7 @@
     const verified = new Set(improve ? G.cur : []);
     let src = 0, season = "all";
     body('<div><h2 class="kh">' + (improve ? "Change what Field Kit learns from" : "Choose Field Kit’s training photos") + '</h2><p class="kp">' + (improve ? "Add, remove or swap photos, then train a new version. You can now ask two other stations for photos too. Every version you train is saved below, so you can compare." : "This is Silver Pine’s photo archive. Pick the photos Field Kit will learn from and label each one. Dr. Okafor only has time to check ten labels today, so <b>choose at most ten</b>. Choose carefully: Field Kit will learn from exactly what you give it.") + "</p></div>" +
-      ptalk(improve ? "Before each version, agree on one change and say why you expect it to help. Afterwards, check whether it did." : "For every photo you put in, say why it belongs there. Take turns labeling: point to the field mark that tells you lynx or bobcat. Trail cameras photograph whatever walks by, so if a photo shows neither cat, mark it <b>Not a cat</b>.") +
+      ptalk(improve ? "Before each version, agree on one change and say why you expect it to help. Afterwards, check whether it did." : "For every photo you put in, say why it belongs there. Take turns labeling: point to the field mark that tells you lynx or bobcat. If a photo shows neither cat, mark it <b>Not a cat</b>. It stays out of training, because you are teaching Field Kit only lynx and bobcat.") +
       '<div class="dpick"><div class="dmain"><div class="dtabs" id="dTabs"></div><p class="kp dsrc" id="dSrc"></p><div class="dfil" id="dFil"></div><div class="review lab" id="dGrid"></div></div><aside class="card dset"><h3>Training photos · <span id="dN"></span></h3><div id="dSet"></div>' + (improve ? '<h3 style="margin-top:6px">What kinds of photos?</h3><div id="dBal"></div>' : "") + "</aside></div>" + (improve ? '<div id="dRes"></div><div class="card"><h3>Your versions</h3><div id="vLog"></div></div>' : ""));
     $("dTabs").innerHTML = (improve ? SOURCES : SOURCES.slice(0, 1)).map((s, i) => '<button type="button" class="btn small" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + s[0] + "</button>").join("");
     $("dTabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { src = +b.dataset.i; $("dTabs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); grid(); }));
@@ -888,13 +900,13 @@
   function kitUse() {
     const rows = JULY.map((p) => ({ p, pr: probOf(G.m2, p) })).sort((a, b) => b.pr - a.pr);
     G.ranked = rows;
-    body('<div><h2 class="kh">Which photos should Dr. Okafor check?</h2><p class="kp">Field Kit gives every July photo a number: how sure it is that the photo shows a lynx. Pick a cut-off. Photos at or above it go to Dr. Okafor. Photos below it get filed as bobcats, and nobody looks at them again.</p></div>' + ptalk("Each of you picks a number on your own first. Then explain your choice to each other and agree on one.") + '<div class="split w"><div class="card"><h3>July photos, most lynx-like first</h3><div class="rank" id="rank"></div></div><div class="card thresh"><h3>Your cut-off</h3><div class="val" id="thrV"></div><input type="range" id="thr" min="5" max="95" step="5" value="50" aria-label="Cut-off"><div class="readout">To Dr. Okafor: <b id="thrN"></b> &nbsp; Filed as bobcat: <b id="thrF"></b></div><p class="kp" id="thrNote" style="font-size:14.5px"></p></div></div>');
+    body('<div><h2 class="kh">Which photos should Dr. Okafor check?</h2><p class="kp">Field Kit gives every photo a number: how sure it is that the photo shows a lynx. Use the July photos, where you know the answers, to pick a cut-off. Photos at or above it go to Dr. Okafor. Photos below it get filed as bobcats, and nobody looks at them again.</p></div>' + ptalk("Each of you picks a number on your own first. Then explain your choice to each other and agree on one.") + '<div class="split w"><div class="card"><h3>July photos, most lynx-like first</h3><div class="rank" id="rank"></div></div><div class="card thresh"><h3>Your cut-off</h3><div class="val" id="thrV"></div><input type="range" id="thr" min="5" max="95" step="5" value="50" aria-label="Cut-off"><div class="readout">July · to Dr. Okafor: <b id="thrN"></b> &nbsp; Filed as bobcat: <b id="thrF"></b></div><p class="kp" style="font-size:14.5px;margin-top:10px"><b>The rest of the summer:</b> Field Kit also scored the 350 summer cat photos that nobody has checked. At this cut-off, <b id="thrS"></b> go to Dr. Okafor and <b id="thrS2"></b> are filed as bobcats without anyone looking.</p><p class="kp" id="thrNote" style="font-size:14.5px"></p></div></div>');
     $("rank").innerHTML = rows.map((r, i) => '<div class="rk" data-i="' + i + '"><span class="th">' + PH.html(r.p, { noStamp: true }) + '</span><span class="nm">' + r.p.cam + " · " + r.p.stamp.slice(5, 10) + (r.p.night ? " · night" : "") + '</span><span class="bar"><i style="width:' + Math.round(r.pr * 100) + '%"></i></span><span class="v">' + Math.round(r.pr * 100) + "%</span></div>").join("");
     $("rank").querySelectorAll(".rk").forEach((el) => el.querySelector(".th").addEventListener("click", () => lightbox(rows[+el.dataset.i].p)));
     let moved = false;
     function upd() {
       const t = +$("thr").value / 100, n = rows.filter((r) => r.pr >= t).length;
-      $("thrV").textContent = Math.round(t * 100) + "%"; $("thrN").textContent = n; $("thrF").textContent = rows.length - n;
+      $("thrV").textContent = Math.round(t * 100) + "%"; $("thrN").textContent = n; $("thrF").textContent = rows.length - n; const ns = SUMMER.filter((q) => sig(q.x, G.m2.w, G.m2.b) >= t).length; $("thrS").textContent = ns; $("thrS2").textContent = SUMMER.length - ns;
       $("rank").querySelectorAll(".rk").forEach((el, i) => { el.classList.toggle("in", rows[i].pr >= t); el.classList.toggle("cut", rows[i].pr < t && (i === 0 || rows[i - 1].pr >= t)); });
       const near = rows.filter((r) => r.pr < t && r.pr >= t - 0.25).length;
       $("thrNote").innerHTML = t <= 0.3 ? "Low cut-off: Dr. Okafor checks more photos, and some will be bobcats. Those are <b>false alarms</b>. They cost her time." : t >= 0.7 ? "High cut-off: less checking. But if a lynx scores under the line, nobody will ever see it. That's a <b>miss</b>." + (near ? " " + near + " photo" + (near === 1 ? " is" : "s are") + " just under the line." : "") : "Somewhere in the middle. Some false alarms, maybe some misses. Which mistake would cost Silver Pine more?";
@@ -902,7 +914,7 @@
     }
     $("thr").addEventListener("input", () => { moved = true; upd(); });
     upd();
-    nextBtn("Send them to Dr. Okafor", () => { G.thr = +$("thr").value / 100; learn("falsealarm"); learn("miss"); closeKit(); });
+    nextBtn("Send them to Dr. Okafor", () => { G.thr = +$("thr").value / 100; G.summer = SUMMER.filter((q) => sig(q.x, G.m2.w, G.m2.b) >= G.thr).length; learn("falsealarm"); learn("miss"); closeKit(); });
   }
 
   /* ---- K8: check the flagged photos ---- */
@@ -1179,7 +1191,7 @@
     G.done = true; mapDone = true; store.set("sp3-done", true); syncTeam(5);
     $("hud").hidden = true;
     const c1 = comp(G.vers[0].keys);
-    openPage('<div class="eyebrow">Activity complete</div><h2>The lynx are still here</h2><div class="season">Silver Pine · summer</div><ul style="margin:0;padding-left:20px;line-height:1.7"><li>Your goal: ' + esc(goalTxt()) + ".</li><li>You chose " + G.vers[0].n + " training photos (" + (c1.sl + c1.ul) + " lynx, " + (c1.sb + c1.ub) + " bobcats). Field Kit 0.1 leaned on " + FN[topClue(G.m1.w)][1].toLowerCase() + " and found " + G.try1.found + " of 5 lynx in July.</li><li>You trained " + G.vers.length + " versions and chose v" + G.chosen.v + ": " + G.chosen.found + " of 5 lynx, " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s") + ".</li><li>Cut-off " + Math.round(G.thr * 100) + "%: " + G.found + " lynx, " + G.fa + " false alarm" + (G.fa === 1 ? "" : "s") + ".</li><li>" + G.words.size + " new words in your notebook.</li></ul><div class=\"acts\"><button class=\"btn primary\" id=\"endCard\" type=\"button\">Our Field Kit card</button><button class=\"btn\" id=\"endNb\" type=\"button\">Open my notebook</button><button class=\"btn\" id=\"endToc\" type=\"button\">Back to the start</button></div>",
+    openPage('<div class="eyebrow">Activity complete</div><h2>Lynx are raising kittens on the ridge</h2><div class="season">Silver Pine · summer</div><ul style="margin:0;padding-left:20px;line-height:1.7"><li>Your goal: ' + esc(goalTxt()) + ".</li><li>You chose " + G.vers[0].n + " training photos (" + (c1.sl + c1.ul) + " lynx, " + (c1.sb + c1.ub) + " bobcats). Field Kit 0.1 leaned on " + FN[topClue(G.m1.w)][1].toLowerCase() + " and found " + G.try1.found + " of 5 lynx in July.</li><li>You trained " + G.vers.length + " versions and chose v" + G.chosen.v + ": " + G.chosen.found + " of 5 lynx, " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s") + ".</li><li>Cut-off " + Math.round(G.thr * 100) + "%: " + G.found + " lynx, " + G.fa + " false alarm" + (G.fa === 1 ? "" : "s") + " in July" + (G.summer != null ? ", and " + G.summer + " of the 350 summer photos sent to Dr. Okafor" : "") + ".</li><li>" + G.words.size + " new words in your notebook.</li></ul><div class=\"acts\"><button class=\"btn primary\" id=\"endCard\" type=\"button\">Our Field Kit card</button><button class=\"btn\" id=\"endNb\" type=\"button\">Open my notebook</button><button class=\"btn\" id=\"endToc\" type=\"button\">Back to the start</button></div>",
       polaroid(JUL_KITS, "SP-21 · July 29 · two lynx kittens"), () => {
         $("endNb").addEventListener("click", () => openNotebook("journal"));
         $("endCard").addEventListener("click", () => openCard(null, true));
