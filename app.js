@@ -1118,7 +1118,7 @@
     G.card = G.card || { shortcut: "", why: "", rule: "" };
     const doc = () => Object.assign(teamDoc(Math.max(G.stage || 0, 4)), { card: G.card, kitten: !!G.kitten });
     const form = viewOnly ? "" : '<div class="cardform"><div class="eyebrow">Your team makes this</div><h2>Field Kit card</h2><p class="kp" style="font-size:15px">Every program the park uses gets a card: what it learned from, how you tested it, and how people should use it. Most of it is already filled in from your work. Write the three parts only your team can write.</p>' + ptalk("Each person suggests a sentence for one box. Agree on the final words together.") +
-      '<label>The shortcut we found<textarea id="cS" maxlength="160" placeholder="Our first Field Kit learned that …">' + esc(G.card.shortcut) + "</textarea></label>" +
+      '<label>What we found Field Kit learned<textarea id="cS" maxlength="160" placeholder="Our tests showed that Field Kit …">' + esc(G.card.shortcut) + "</textarea></label>" +
       '<label>We use v' + esc(G.chosen ? G.chosen.v : "0.1") + ' because …<textarea id="cW" maxlength="160" placeholder="it found … and missing a lynx is worse than …">' + esc(G.card.why) + "</textarea></label>" +
       '<label>Our rule for people<textarea id="cR" maxlength="160" placeholder="Field Kit should never … because …">' + esc(G.card.rule) + "</textarea></label>" +
       '<div class="row"><span class="msg" id="cdMsg"></span><button class="btn primary" type="button" id="cdSave">Hand in our card</button></div></div>';
