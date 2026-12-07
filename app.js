@@ -19,7 +19,7 @@
   let journal = store.get("sp3-journal", []);
   let G = null;
   function fresh() {
-    G = { scene: "title", q: "", part: 1, got: {}, lab: null, labChecked: false, labRight: 0, m1: null, m2: null, fix: null, try1: null, goal: null, share: {}, stage: 0, vers: [], cur: null, sel: null, train: null, guess: null, pred: null, featGuess: null, words: new Set(G ? G.words : []), log: G ? G.log : [], thr: 0.5, done: false, skip: new Set() };
+    G = { scene: "title", q: "", part: 1, got: {}, lab: null, labChecked: false, labRight: 0, m1: null, m2: null, fix: null, try1: null, goal: null, share: {}, stage: 0, vers: [], cur: null, sel: null, train: null, guess: null, pred: null, words: new Set(G ? G.words : []), log: G ? G.log : [], thr: 0.5, done: false, skip: new Set() };
   }
   fresh();
   applySettings();
@@ -55,12 +55,11 @@
   };
   const WORDS = {
     label: ["Label", "A person's answer for one example: \"this photo is a bobcat.\""],
-    trainingdata: ["Training data", "The labeled examples a program learns from. Field Kit's first ten came from you."],
-    feature: ["Feature", "One thing a program measures about each example, like \"snow on the ground\" or \"ear tufts.\" Field Kit measures nine."],
-    training: ["Training", "Adjusting how much each feature counts, in small steps, until the program makes fewer mistakes on its training data."],
+    trainingdata: ["Training data", "The labeled examples a program learns from. Field Kit's came from the folders you chose."],
+    training: ["Training", "Adjusting a program in small steps, round after round, until it makes fewer mistakes on its training data."],
     model: ["Model", "What training produces: the settings a program uses to make its guesses."],
-    newdata: ["Testing on new data", "Checking a model on examples it never trained on. A perfect score on its own training photos proves very little."],
-    shortcut: ["Shortcut", "When a model learns an easy pattern that happens to match the labels (like snow) instead of the thing you meant (like ear tufts)."],
+    newdata: ["Testing on new data", "Checking a model on examples it never trained on. A high score on its own training photos doesn't tell you how it will do on new ones."],
+    shortcut: ["Shortcut", "When a model learns an easy pattern that happens to match the labels in its training photos, instead of the thing you meant it to learn."],
     variety: ["Varied training data", "Examples that cover every situation the model will meet: lynx in summer and winter, bobcats in summer and winter."],
     confidence: ["Confidence", "How sure the model is about a guess, from 0% to 100%."],
     threshold: ["Cut-off (threshold)", "The line you choose: photos at or above it get checked by a person."],
@@ -126,7 +125,7 @@
   $("backMap").addEventListener("click", () => { if (!busy()) go("map"); });
 
   /* ---------------- quest HUD ---------------- */
-  const PARTS = ["Build Field Kit", "Test it on new photos", "Look inside and improve", "Use it"];
+  const PARTS = ["Build Field Kit", "Test it on new photos", "Audit and improve", "Use it"];
   const QUESTS = {
     meet: "Say hello to Ranger Mari by the trail sign",
     cards: () => "Collect the SD cards from SP-07, SP-12 and SP-21 (" + Object.keys(G.got).length + " of 3)",
@@ -314,7 +313,7 @@
     CL.onOpen = null;
     if (!introDone && !calm()) return runIntro(titleScreen);
     introDone = true;
-    startShell('<div class="eyebrow">A classroom activity about how machines learn</div><h1 class="sth1">Silver Pine</h1><p class="stlead">The county may widen Route 9 through the park. Canada lynx are a threatened species, and they live in this park, so the road plan has to protect them. The rangers have thousands of trail-camera photos to check, far too many to look through by hand. <b>Your team will build Field Kit</b>, a program that learns from photos you choose to tell a lynx from a bobcat, and find out what it really learns.</p><p class="stmeta">Grades 6–8 · teams of 2–3 at one device · two class periods</p>' +
+    startShell('<div class="eyebrow">A classroom activity about how machines learn</div><h1 class="sth1">Silver Pine</h1><p class="stlead">The county may widen Route 9 through the park. Canada lynx are a threatened species, and they live in this park, so the road plan has to protect them. The rangers have thousands of trail-camera photos to check, far too many to look through by hand. <b>Your team will build Field Kit</b>, a program that learns from photos you choose to tell a lynx from a bobcat, and find out what it really learns.</p><p class="stmeta">Grades 6–8 · teams of 2–3 at one device · about 60 minutes</p>' +
       '<div class="stjoin" id="stJoin"></div><div class="stacts"><span id="stTeach"></span></div>');
     const joinRow = () => {
       const r = $("stJoin"); if (!r) return;
@@ -460,27 +459,26 @@
     setQuest("learn", 1);
     run([
       say("sam", "SP-07: 3,412 photos. SP-12: 2,980. SP-21: 3,861. That's 10,253 photos from one month and three cameras."),
-      say("sam", "Field Kit already threw out the empty frames and the deer. That leaves thirteen photos of wild cats."),
-      say("okafor", "I'll check these thirteen myself, so we'll know which ones are lynx. That makes them a good first test."),
-      say("okafor", "If Field Kit passes, it gets the rest of the summer from all forty cameras. That's about three hundred fifty cat photos."),
+      say("sam", "Field Kit already threw out the empty frames and the deer. That leaves sixteen photos of wild cats."),
+      say("okafor", "I've checked these sixteen photos myself, so we know which ones are lynx. That makes them a good first test."),
+      say("okafor", "If Field Kit passes, it gets the rest of the summer from all forty cameras. That's about three hundred fifty more photos of wild cats."),
       say("sam", "Now we teach Field Kit the hard part: lynx or bobcat. This is version 0.1, and right now it knows nothing about it."),
       say("sam", "It learns from examples. Show it photos with the right answers, and it works out the difference by itself."),
       say("okafor", "Which means somebody has to know the difference first. {name}, can you tell a lynx from a bobcat?"),
-      say("okafor", "Most people can't tell a lynx from a bobcat. Here's a cheat sheet you can use when you label."),
+      say("okafor", "Most people can't tell a lynx from a bobcat. Here's a cheat sheet. Use it when you choose photos and when you test Field Kit."),
       kitStep("learn"),
       say("okafor", "Before we start: what do you need Field Kit to do? Your team decides what counts as good enough."),
       kitStep("goal"),
-      say("okafor", "Now the part that matters most. Field Kit learns only from the photos you give it. Our archive has six years of them. You choose."),
+      say("okafor", "Now the part that matters most. Field Kit learns only from the photos you give it. Our archive has five years of photos that I sorted by hand, in folders. You choose which folders it learns from."),
       { t: "word", k: "label" }, { t: "word", k: "trainingdata" },
       kitStep("data"),
-      say("okafor", () => labReaction()),
-      say("sam", "Now the training. Field Kit can't see a cat the way you do. It measures things in each photo and turns them into numbers."),
-      { t: "word", k: "feature" },
+      say("okafor", () => { const c = comp(G.cur); return "So Field Kit will learn from " + (c.sl + c.ul + c.sb + c.ub) + " photos: " + (c.sl + c.ul) + " of lynx and " + (c.sb + c.ub) + " of bobcats. Let's see what it makes of them."; }),
+      say("sam", "Now the training. Field Kit starts out knowing nothing. It learns only from your photos and the answers Dr. Okafor wrote on them."),
       kitStep("train"),
       { t: "word", k: "training" }, { t: "word", k: "model" },
-      say("sam", () => G.trainRight === G.train.length ? "All " + G.train.length + " right! Field Kit got every training photo right!" : G.trainRight + " of " + G.train.length + " right on its training photos. Not bad!"),
-      say("okafor", "On the photos it studied. That's like grading a quiz when you already know the answer key."),
-      say("okafor", "The real test is photos it has never seen. Like this month's thirteen cats."),
+      say("sam", () => G.trainRight === G.m1.n ? "Training's done. Field Kit now sorts all " + G.m1.n + " of the photos it learned from correctly." : "Training's done. Field Kit now sorts " + G.trainRight + " of the " + G.m1.n + " photos it learned from correctly."),
+      say("okafor", "Those are the photos it studied, and it was checking my answers the whole time. Getting them right shows it learned something. It doesn't show what."),
+      say("okafor", "The real test is photos it has never seen. Like this month's sixteen."),
       { t: "word", k: "newdata" },
       checkpoint(1),
       { t: "fn", f: () => setQuest("try", 2) },
@@ -498,26 +496,25 @@
       { t: "fn", f: () => setQuest("fix", 3) },
       say("okafor", "Let's audit Field Kit. Real AI auditors can't open a program and ask it. They test it from the outside, so that's what we'll do."),
       kitStep("why"),
-      { t: "if", f: () => G.m1.w[0] > 2, then: [
-        say("sam", "So snow was a big part of it?"),
-        say("okafor", () => { const c = comp(G.cur); return c.sl + " of your " + (c.sl + c.ul) + " lynx photos had snow in them, and only " + c.sb + " of your " + (c.sb + c.ub) + " bobcats did. Field Kit noticed that before it noticed any ears."; }),
+      { t: "if", f: () => failed().length > 0, then: [
+        say("sam", () => "So the folder" + (failed().length > 1 ? "s" : "") + " it got wrong: " + failed().map((f) => "“" + f.name + "”, " + f.right + " of " + f.total + " right").join("; ") + "."),
+        say("okafor", () => { const c = comp(G.cur); return snowy() ? "Now look at what it studied. " + c.sl + " of your " + (c.sl + c.ul) + " lynx photos had snow in them, and " + c.sb + " of your " + (c.sb + c.ub) + " bobcat photos did. Every July photo was taken in summer, with no snow." : "Now look at what it studied, and at the photos it got wrong. Is there a kind of photo it never got to learn from?"; }),
         { t: "word", k: "shortcut" },
-        say("mari", "That's on our archive, not on {name}. We survey lynx in winter, because snow shows their tracks. Most of our lynx photos have snow in them.")
+        { t: "if", f: () => snowy(), then: [say("mari", "That's the archive, not you, {name}. Lynx live where snow covers the ground for half the year, so most of our lynx photos have snow in them. And a lynx is easiest to see against snow, so those photos look the clearest.")], else: [] },
+        say("okafor", "We can't tell Field Kit what to ignore. We can only change what it learns from."),
+        say("mari", () => snowy() ? "And you're not stuck with your first choice. The archive also has lynx folders without snow and bobcat folders with snow. Go back and look again." : "And you're not stuck with your first choice. Go back to the archive and look again.")
       ], else: [
-        say("okafor", "Snow didn't fool it much. Your photo choices made it harder to take that shortcut."),
-        { t: "word", k: "shortcut" },
-        say("okafor", "Still, look at what it leans on. Could you make it lean even more on the cat itself?")
+        say("okafor", () => "Field Kit passed every folder you tested: " + G.audit.right + " of " + G.audit.total + " right. That's good evidence, but only about the kinds of photos you tested."),
+        say("okafor", () => G.try1 && G.try1.met ? (G.try1.found === 5 && G.try1.fa === 0 ? "It already meets your goal, and it got every July photo right. You can keep it, or train a version with different photos and compare." : "It already meets your goal. You can keep it, or see if it can do better on the July photos it got wrong.") : "It still got some July photos wrong. Look at those. Is there a kind of photo it hasn't seen enough of?")
       ] },
-      say("okafor", "We can't tell Field Kit what to ignore. We can only change what it learns from."),
-      say("mari", "And you're not stuck with our archive. North Ridge Research Station surveys in summer, and the county's road cameras run all winter. Ask them for photos."),
       { t: "word", k: "variety" },
       kitStep("fix"),
       say("sam", () => "You trained " + G.vers.length + " versions. Silver Pine will use v" + G.chosen.v + ": it found " + G.chosen.found + " of 5 grown lynx with " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s") + "."),
-      say("okafor", () => G.m2.w[0] < 1.5 ? "Look at the bars now. Snow hardly counts anymore. The marks on the cat itself count much more." : "Snow still counts quite a lot in this version. Keep that in mind when you choose which photos I check."),
+      say("okafor", () => { const A = G.audit; if (G.chosen.v === "0.1") return "You kept the first version. You audited it, so you know where it is strong and where it slips. Keep that in mind when you choose which photos I check."; const r = retest(G.m2); return "I ran v" + G.chosen.v + " on the same research station folders you tested. v0.1 got " + A.right + " of " + A.total + " right. v" + G.chosen.v + " gets " + r.right + " of " + r.total + "." + (r.right > A.right ? " Same test, better result. That's evidence your new photos helped." : r.right === A.right ? " The same. On these folders, the new photos didn't change anything." : " Worse on these. Keep that in mind when you choose which photos I check."); }),
       checkpoint(3),
       { t: "fn", f: () => setQuest("find", 4) },
       say("sam", "One more thing. Field Kit doesn't only say lynx or bobcat. It also says how sure it is."),
-      say("sam", "And I've loaded the rest of the summer from all forty cameras. Three hundred fifty cat photos. Nobody has checked them yet."),
+      say("sam", "And I've loaded the rest of the summer from all forty cameras. Three hundred fifty photos of wild cats. Nobody has checked them yet."),
       say("okafor", "I can't check all of them. So we need a rule: which photos come to me?"),
       { t: "word", k: "confidence" }, { t: "word", k: "threshold" },
       kitStep("use"),
@@ -567,33 +564,54 @@
     return { key, cls: L.cls, seed: 7919 * key.length + 104729 * (seedN++), ph: key, night: o.night != null ? o.night : L.nightOnly, cam: o.cam || "SP-07", stamp: o.stamp || "2024-01-01 " + (o.time || "06:12:40"), temp: o.temp || 58, archive: !!o.archive, mirror: !!o.mirror, zoom: o.zoom || 1, src: o.src || "" };
   }
   const mk = (src) => (r) => photo(r[0], { cam: r[1], stamp: r[2], temp: r[3], src });
-  // Silver Pine's own archive: like the real thing, most lynx photos come from winter surveys.
-  const ARCHIVE = [["lynx_white", "SP-21", "2021-02-03 03:41:12", 14], ["bob_lawn", "SP-07", "2021-06-19 14:22:05", 74], ["lynx_rocks", "SP-21", "2021-08-22 06:58:03", 54], ["deer_snow2", "SP-12", "2021-12-28 09:12:40", 21], ["lynx_walk", "SP-21", "2022-01-18 07:55:31", 9], ["bob_ledge", "SP-12", "2022-05-30 09:10:44", 61], ["bob_flowers", "SP-07", "2022-07-04 16:05:09", 77], ["bob_rock", "SP-21", "2022-12-09 10:22:31", 18], ["lynx_ice", "SP-21", "2023-03-02 11:31:50", 22], ["deer_doe", "SP-07", "2023-06-02 06:31:18", 63], ["lynx_log", "SP-07", "2023-07-14 05:40:12", 50], ["bob_pounce", "SP-07", "2023-08-08 08:17:36", 68], ["bob_forest", "SP-12", "2023-09-12 19:48:02", 55], ["bob_snowrock", "SP-12", "2024-01-30 13:37:10", 20], ["lynx_snow", "SP-12", "2024-02-11 05:02:27", 12], ["bob_grass", "SP-07", "2024-06-25 12:02:51", 79], ["bob_log", "SP-12", "2025-07-21 12:40:13", 72]].map(mk("Silver Pine archive"));
-  const NORTH = [["lynx_road", "NR-07", "2025-07-02 19:15:48", 63], ["lynx_face", "NR-09", "2025-07-23 08:20:37", 58], ["lynx_autumn", "NR-11", "2025-10-03 17:44:26", 44]].map(mk("North Ridge Research Station"));
-  const COUNTY = [["bob_face", "RT9-01", "2025-01-09 08:03:55", 15], ["bob_snowwalk", "RT9-05", "2025-02-02 09:41:07", 12], ["bob_gray", "RT9-04", "2025-02-17 07:12:44", 9]].map(mk("County road cameras"));
-  const SOURCES = [["Silver Pine archive", ARCHIVE, "Our own cameras, 2021–2025. Sam pulled these from six years of photos."], ["North Ridge Research Station", NORTH, "A partner station one valley over. They survey in summer."], ["County road cameras", COUNTY, "Cameras along Route 9. They run all winter."]];
-  const ALLP = {}; ARCHIVE.concat(NORTH, COUNTY).forEach((p) => { ALLP[p.key] = p; });
-  const JULY = [["bob_stump", "SP-07", "07-03 15:22:10", 71], ["lynx_branch", "SP-21", "07-08 06:41:55", 52], ["bob_cam", "SP-12", "07-09 22:14:03", 55], ["bob_tall", "SP-07", "07-12 10:02:47", 66], ["lynx_grass", "SP-07", "07-14 05:50:19", 49], ["bob_road", "SP-12", "07-15 18:31:40", 70], ["lynx_fireweed", "SP-12", "07-18 07:12:08", 57], ["bob_prey", "SP-07", "07-20 23:47:55", 53], ["bob_sky", "SP-21", "07-22 13:05:31", 68], ["lynx_gravel", "SP-12", "07-24 06:08:22", 51], ["lynx_cam", "SP-21", "07-26 20:52:09", 61], ["bob_ir", "SP-12", "07-28 03:09:14", 47], ["lynx_kits", "SP-21", "07-29 02:14:41", 46, true]].map((r) => photo(r[0], { cam: r[1], stamp: "2026-" + r[2], temp: r[3], night: r[4] }));
+  // Silver Pine's own archive: folders of photos Dr. Okafor has already sorted by hand, 2021-2025.
+  // Each folder is one camera, one season, one kind of cat. Five folders per season. Canada lynx live where snow covers the ground
+  // for about half the year, so most lynx folders have snow in them.
+  // Folders are listed oldest first. Lynx photos without snow are rare in the archive (3 of 10 lynx folders), and they and
+  // the bobcat folders with snow are recent, so a team that just takes the first folders it sees gets snowy lynx only.
+  const ARCHIVE = [["lynx_white", "SP-21", "2021-02-03 03:41:12", 14], ["lynx_snow", "SP-12", "2021-04-06 05:02:27", 26], ["bob_lawn", "SP-07", "2021-05-19 14:22:05", 64], ["bob_side", "SP-07", "2021-08-02 06:31:18", 70], ["lynx_ice", "SP-21", "2021-11-20 11:31:50", 24], ["lynx_frost", "SP-33", "2021-12-28 09:12:40", 11], ["bob_flowers", "SP-07", "2022-05-24 16:05:09", 66], ["bob_pounce", "SP-07", "2022-08-08 08:17:36", 68], ["bob_forest", "SP-12", "2022-09-12 19:48:02", 55], ["lynx_trot", "SP-33", "2022-11-19 08:44:51", 21], ["lynx_walk", "SP-21", "2023-01-18 07:55:31", 9], ["lynx_stride", "SP-28", "2023-04-14 16:20:03", 28], ["bob_ledge", "SP-12", "2023-05-30 09:10:44", 61], ["bob_grass", "SP-07", "2023-10-25 12:02:51", 49], ["lynx_log", "SP-07", "2024-07-14 05:40:12", 50], ["bob_log", "SP-12", "2024-07-21 12:40:13", 72], ["bob_rock", "SP-21", "2024-12-09 10:22:31", 18], ["bob_snowrock", "SP-12", "2025-01-30 13:37:10", 20], ["lynx_rocks", "SP-21", "2025-08-22 06:58:03", 54], ["lynx_autumn", "SP-28", "2025-10-11 17:05:39", 41]].map(mk("Silver Pine archive"));
+  // Test folders from the research station. They are only for testing, so no team ever trains on them.
+  const ST = (key, cam, stamp, temp) => photo(key, { cam, stamp, temp, src: "Research station" });
+  const STATION = [
+    { id: "sl", name: "Lynx · no snow", sname: "Lynx · summer 2025", cls: 3, snow: false, n: 32, ps: [ST("lynx_road", "RS-02", "2025-07-02 19:15:48", 63), ST("lynx_meadow", "RS-05", "2025-06-14 06:20:37", 58), ST("lynx_ir", "RS-02", "2025-08-03 01:44:26", 52)] },
+    { id: "wl", name: "Lynx · snow", sname: "Lynx · winter 2025", cls: 3, snow: true, n: 30, ps: [ST("lynx_slope", "RS-04", "2025-01-12 09:03:55", 10), ST("lynx_drift", "RS-01", "2025-02-02 14:41:07", 8), ST("lynx_pine", "RS-04", "2025-02-21 07:12:44", 12)] },
+    { id: "wb", name: "Bobcat · snow", sname: "Bobcat · winter 2025", cls: 2, snow: true, n: 28, ps: [ST("bob_face", "RS-03", "2025-01-09 08:03:55", 15), ST("bob_snowwalk", "RS-01", "2025-02-02 09:41:07", 12), ST("bob_gray", "RS-03", "2025-02-17 07:12:44", 9)] },
+    { id: "sb", name: "Bobcat · no snow", sname: "Bobcat · summer and fall 2025", cls: 2, snow: false, n: 34, ps: [ST("bob_leaves", "RS-05", "2025-09-28 16:15:02", 60), ST("bob_boulder", "RS-02", "2025-06-30 11:02:19", 71), ST("bob_moss", "RS-04", "2025-07-19 08:48:33", 66)] }
+  ];
+  const ALLP = {}; ARCHIVE.forEach((p) => { ALLP[p.key] = p; });
+  // Sixteen July photos: every wild cat the three cameras beside Route 9 caught this July. Dr. Okafor has checked them by hand.
+  const JULY = [["bob_stump", "SP-07", "07-03 15:22:10", 71], ["lynx_branch", "SP-21", "07-08 06:41:55", 52], ["bob_cam", "SP-12", "07-09 22:14:03", 55], ["bob_dry", "SP-21", "07-10 17:36:21", 74], ["bob_tall", "SP-07", "07-12 10:02:47", 66], ["lynx_grass", "SP-07", "07-14 05:50:19", 49], ["bob_road", "SP-12", "07-15 18:31:40", 70], ["bob_verge", "SP-07", "07-16 07:58:12", 58], ["lynx_fireweed", "SP-12", "07-18 07:12:08", 57], ["bob_prey", "SP-07", "07-20 23:47:55", 53], ["bob_sky", "SP-21", "07-22 13:05:31", 68], ["lynx_gravel", "SP-12", "07-24 06:08:22", 51], ["bob_hedge", "SP-12", "07-25 14:27:46", 77], ["lynx_cam", "SP-21", "07-26 20:52:09", 61], ["bob_ir", "SP-12", "07-28 03:09:14", 47], ["lynx_kits", "SP-21", "07-29 02:14:41", 46, true]].map((r) => photo(r[0], { cam: r[1], stamp: "2026-" + r[2], temp: r[3], night: r[4] }));
   const JUL_CAM = JULY.find((p) => p.key === "lynx_cam"), JUL_KITS = JULY.find((p) => p.key === "lynx_kits");
   const GROWN = JULY.filter((p) => p.cls === 3 && p.key !== "lynx_kits"), JBOB = JULY.filter((p) => p.cls === 2);
   const isLynx = (p) => p.cls === 3, isCat = (p) => p.cls >= 2, isSnow = (p) => PH.feat(p.key)[0] > 0.3;
 
-  // The rest of the summer: 350 cat photos from all forty cameras, which nobody has checked yet.
-  // Students only see the thirteen July photos. These are measurement rows made from the July photos with
+  // An archive folder: 18 to 42 photos one camera took of one kind of cat in one season, already sorted by Dr. Okafor.
+  // Field Kit trains on every photo in the folders a team chooses.
+  // Only the cover photo is real; the others are made by changing its measurements, more for the animal than for the scene.
+  const BURST = (k) => { let h = 7; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 9973; return 18 + (h % 25); };
+  const burstRows = (k) => { const f = PH.feat(k), r = SP.rng(BURST(k) * 131 + k.length), out = []; for (let i = 0; i < BURST(k); i++) out.push(f.map((v, j) => j === 2 ? v : Math.max(0, Math.min(1, v + (r() * 2 - 1) * (j < 3 ? 0.05 : 0.1))))); return out; };
+  const photosOf = (keys) => keys.reduce((a, k) => a + BURST(k), 0);
+  // A research-station test folder: n photos made from its three real photos in the same way.
+  const testRows = (F) => { const out = [], r = SP.rng(F.n * 977 + F.id.charCodeAt(0) * 31 + F.id.charCodeAt(1)); F.ps.forEach((p, i) => { const f = PH.feat(p.key), k = Math.floor(F.n / 3) + (i < F.n % 3 ? 1 : 0); for (let j = 0; j < k; j++) out.push(f.map((v, jj) => jj === 2 ? v : Math.max(0, Math.min(1, v + (r() * 2 - 1) * (jj < 3 ? 0.05 : 0.1))))); }); return out; };
+  const testFolder = (m, F) => { const rows = testRows(F), right = rows.filter((x) => (sig(x, m.w, m.b) >= 0.5) === (F.cls === 3)).length; return { right, total: rows.length }; };
+  const stationOf = (id) => STATION.find((F) => F.id === id);
+
+  // The rest of the summer: 350 wild-cat photos from all forty cameras, which nobody has checked yet.
+  // Students only see the sixteen July photos. These are measurement rows made from the July photos with
   // small changes (seeded, so every class gets the same set), and Field Kit scores them in the cut-off step.
   const SUMMER = (() => {
     const r = SP.rng(4242), out = [], jit = (v, a) => Math.max(0, Math.min(1, v + (r() * 2 - 1) * a));
     const make = (p, n) => { const f = PH.feat(p.key); for (let k = 0; k < n; k++) out.push({ lynx: p.cls === 3, x: [jit(f[0], 0.05), jit(f[1], 0.2), r() < 0.35 ? 1 : 0].concat(f.slice(3).map((v) => jit(v, 0.07))) }); };
-    JULY.forEach((p) => { if (p.key === "lynx_kits") return; make(p, p.cls === 3 ? 14 : 40); });
+    JULY.forEach((p) => { if (p.key === "lynx_kits") return; make(p, p.cls === 3 ? 14 : 28); });
     return out;
   })();
   const sure = (pr) => Math.min(99, pr >= 0.5 ? Math.round(pr * 100) : Math.round((1 - pr) * 100));
   const verdict = (pr) => (pr >= 0.5 ? "Lynx" : "Bobcat") + ", " + sure(pr) + "% sure";
   const dateOf = (p) => p.archive ? "archive" : p.stamp.slice(0, 10);
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const seasonOf = (p) => { const m = +p.stamp.slice(5, 7); return m === 12 || m <= 3 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "fall"; };
-  const when = (p) => MON[+p.stamp.slice(5, 7) - 1] + " " + p.stamp.slice(0, 4);
-  const comp = (keys) => { const ps = keys.map((k) => ALLP[k]).filter(Boolean); return { sl: ps.filter((p) => isLynx(p) && isSnow(p)).length, ul: ps.filter((p) => isLynx(p) && !isSnow(p)).length, sb: ps.filter((p) => !isLynx(p) && isSnow(p)).length, ub: ps.filter((p) => !isLynx(p) && !isSnow(p)).length }; };
+  const seasonOf = (p) => { const m = +p.stamp.slice(5, 7); return m === 12 || m <= 2 ? "winter" : m <= 5 ? "spring" : m <= 8 ? "summer" : "fall"; };
+  const when = (p) => { const m = +p.stamp.slice(5, 7), y = +p.stamp.slice(0, 4); return (m === 12 || m <= 2 ? "Winter " + (m === 12 ? y + 1 : y) : m <= 5 ? "Spring " + y : m <= 8 ? "Summer " + y : "Fall " + y); };
+  const comp = (keys) => { const ps = keys.map((k) => ALLP[k]).filter(Boolean), cnt = (f) => ps.filter(f).reduce((a, p) => a + BURST(p.key), 0); return { sl: cnt((p) => isLynx(p) && isSnow(p)), ul: cnt((p) => isLynx(p) && !isSnow(p)), sb: cnt((p) => !isLynx(p) && isSnow(p)), ub: cnt((p) => !isLynx(p) && !isSnow(p)) }; };
   function evalModel(m, goal) {
     const found = GROWN.filter((p) => probOf(m, p) >= 0.5).length, fa = JBOB.filter((p) => probOf(m, p) >= 0.5).length;
     const g = goal || G.goal || { find: 4, fa: 1 };
@@ -603,42 +621,54 @@
 
   /* ---- the model: logistic regression on the nine measurements, trained here in the browser ---- */
   function fitModel(items, steps) {
-    const X = items.map((it) => PH.feat(it.key)), y = items.map((it) => it.y), n = X.length, d = X[0].length, snaps = [];
+    const X = [], y = []; items.forEach((it) => burstRows(it.key).forEach((x) => { X.push(x); y.push(it.y); })); const n = X.length, d = X[0].length, snaps = [];
     const w = new Array(d).fill(0); let b = 0;
     for (let s = 1; s <= steps; s++) {
       const gw = new Array(d).fill(0); let gb = 0;
       for (let i = 0; i < n; i++) { let z = b; for (let j = 0; j < d; j++) z += w[j] * X[i][j]; const e = 1 / (1 + Math.exp(-z)) - y[i]; for (let j = 0; j < d; j++) gw[j] += e * X[i][j]; gb += e; }
       for (let j = 0; j < d; j++) w[j] -= gw[j] / n; b -= gb / n;
-      if (s === 1 || s % 16 === 0) snaps.push({ s, w: w.slice(), b, right: X.filter((x, i) => ((sig(x, w, b) >= 0.5) ? 1 : 0) === y[i]).length });
+      if (s <= 24 || (s <= 200 && s % 4 === 0) || s % 16 === 0) snaps.push({ s, w: w.slice(), b, right: X.filter((x, i) => ((sig(x, w, b) >= 0.5) ? 1 : 0) === y[i]).length });
     }
     return { w, b, snaps, n };
   }
   function sig(x, w, b) { let z = b; for (let j = 0; j < x.length; j++) z += w[j] * x[j]; return 1 / (1 + Math.exp(-z)); }
   const probOf = (m, p) => sig(PH.feat(p.key), m.w, m.b);
-  const FN = PH.FNAMES;
-  function weightsHTML(w, hl) {
-    const max = Math.max(6, ...w.map(Math.abs));
-    const row = (j) => { const v = w[j], pc = Math.min(50, Math.abs(v) / max * 50); return '<div class="dial' + (hl === j ? " hl" : "") + '"><span>' + FN[j][1] + '</span><span class="track"><i class="' + (v >= 0 ? "l" : "b") + '" data-j="' + j + '" style="width:' + pc.toFixed(1) + '%"></i></span></div>'; };
-    return '<div class="dialkey"><span></span><div><span>&larr; says bobcat</span><span>says lynx &rarr;</span></div></div><div class="fgrp">The whole picture</div><div class="dials">' + [0, 1, 2].map(row).join("") + '</div><div class="fgrp">The animal</div><div class="dials">' + [3, 4, 5, 6, 7, 8].map(row).join("") + "</div>";
+  // Did this team fall into the snow trap? Field Kit 0.1 missed July lynx, and most of the lynx it trained on were in snow.
+  // Only these teams see snow named on screen; for everyone else, folders are named by season, as in the archive.
+  const trapped = () => { if (!G.try1 || !G.vers.length) return false; const c = comp(G.vers[0].keys); return G.try1.found < 5 && c.sl > c.ul; };
+  const fname = (F) => (trapped() ? F.name : F.sname);
+  // What the team's own audit showed: the test folders where v0.1 got fewer than half right.
+  const failed = () => ((G.audit && G.audit.byFolder) || []).filter((f) => f.right < f.total / 2);
+  // Whether those misses line up with snow in the team's photos: lynx without snow or bobcats with snow went wrong, and most of their lynx had snow.
+  const snowy = () => trapped() && failed().some((f) => f.id === "sl" || f.id === "wb");
+  const retest = (m) => ((G.audit && G.audit.keys) || []).map((id) => testFolder(m, stationOf(id))).reduce((a, r) => ({ right: a.right + r.right, total: a.total + r.total }), { right: 0, total: 0 });
+  // Training graph: how many training photos Field Kit gets right, round by round.
+  const GX0 = 46, GX1 = 426, GY0 = 30, GY1 = 176, ROUNDS = 800;
+  function graphHTML(id, N) {
+    const gy = (v) => (GY1 - v / N * (GY1 - GY0)).toFixed(1), gx = (r) => (GX0 + r / ROUNDS * (GX1 - GX0)).toFixed(1);
+    const yt = [0, Math.round(N / 2), N].map((v) => '<line class="gl" x1="' + GX0 + '" x2="' + GX1 + '" y1="' + gy(v) + '" y2="' + gy(v) + '"/><text class="tk" x="' + (GX0 - 7) + '" y="' + (+gy(v) + 4) + '" text-anchor="end">' + v + "</text>").join("");
+    const xt = [0, 200, 400, 600, 800].map((r) => '<text class="tk" x="' + gx(r) + '" y="' + (GY1 + 17) + '" text-anchor="middle">' + r + "</text>").join("");
+    return '<svg class="tgraph" id="' + id + '" viewBox="0 0 440 218" role="img" aria-label="Training photos Field Kit gets right, round by round">' + yt + xt +
+      '<line class="ax" x1="' + GX0 + '" x2="' + GX1 + '" y1="' + GY1 + '" y2="' + GY1 + '"/><line class="ax" x1="' + GX0 + '" x2="' + GX0 + '" y1="' + GY0 + '" y2="' + GY1 + '"/>' +
+      '<text class="tl" x="' + ((GX0 + GX1) / 2) + '" y="212" text-anchor="middle">Round</text><text class="tl" x="' + (GX0 - 7) + '" y="12">Training photos right</text>' +
+      '<polyline class="ln" points=""/><circle class="pt" r="4" cx="-10" cy="-10"/></svg>';
   }
-  function setWeights(host, w) {
-    const max = Math.max(6, ...w.map(Math.abs));
-    host.querySelectorAll("i[data-j]").forEach((el) => { const v = w[+el.dataset.j]; el.className = v >= 0 ? "l" : "b"; el.style.width = Math.min(50, Math.abs(v) / max * 50).toFixed(1) + "%"; });
-  }
-  const topClue = (w) => { let j = 0; w.forEach((v, i) => { if (Math.abs(v) > Math.abs(w[j])) j = i; }); return j; };
-  function animateTraining(m, host, onFrame, done) {
+  function animateTraining(m, svg, onFrame, done) {
+    const N = m.n, line = svg.querySelector(".ln"), dot = svg.querySelector(".pt"), pts = [];
+    const xy = (s) => [(GX0 + s.s / ROUNDS * (GX1 - GX0)).toFixed(1), (GY1 - s.right / N * (GY1 - GY0)).toFixed(1)];
     let i = 0;
+    const draw = (k) => { const s = m.snaps[k], p = xy(s); pts.push(p.join(",")); line.setAttribute("points", pts.join(" ")); dot.setAttribute("cx", p[0]); dot.setAttribute("cy", p[1]); onFrame(s); };
     const tick = () => {
-      const s = m.snaps[Math.min(i, m.snaps.length - 1)];
-      setWeights(host, s.w); onFrame(s);
-      if (i < m.snaps.length - 1 && !calm()) { i += 1; setTimeout(tick, 45); } else { setWeights(host, m.w); onFrame(m.snaps[m.snaps.length - 1]); done(); }
+      if (calm()) { while (i < m.snaps.length) { const s = m.snaps[i]; pts.push(xy(s).join(",")); i += 1; } line.setAttribute("points", pts.join(" ")); const l = xy(m.snaps[m.snaps.length - 1]); dot.setAttribute("cx", l[0]); dot.setAttribute("cy", l[1]); onFrame(m.snaps[m.snaps.length - 1]); done(); return; }
+      draw(i); i += 1;
+      if (i < m.snaps.length) setTimeout(tick, 32); else done();
     };
     tick();
   }
 
   /* ---- K1: learn the field marks ---- */
   function kitLearn() {
-    body('<div><h2 class="kh">A cheat sheet for labeling</h2><p class="kp">You don\'t need to become cat experts. You need just enough to label photos for Field Kit. These three field marks tell the two cats apart. The cheat sheet stays in your notebook.</p></div>' + PH.compare({ rows: ["Ears", "Tail", "Paws"] }) + ptalk("Take turns: point to each field mark on both cats and say it out loud."));
+    body('<div><h2 class="kh">How people tell the two cats apart</h2><p class="kp">You don\'t need to become cat experts. Dr. Okafor has already sorted the photos. But you will choose which ones Field Kit learns from, and you will check its answers, so you need to know what she looks at. These three field marks tell the two cats apart. The cheat sheet stays in your notebook.</p></div>' + PH.compare({ rows: ["Ears", "Tail", "Paws"] }) + ptalk("Take turns: point to each field mark on both cats and say it out loud."));
     nextBtn("Got it");
   }
 
@@ -646,98 +676,81 @@
   function kitGoal() {
     G.goal = G.goal || { find: null, fa: null };
     const seg2 = (k, opts) => '<div class="gopts" data-k="' + k + '">' + opts.map((o) => '<button type="button" class="choice" data-v="' + o[0] + '" aria-pressed="' + (G.goal[k] === o[0]) + '">' + o[1] + "</button>").join("") + "</div>";
-    body('<div><h2 class="kh">What should Field Kit be able to do?</h2><p class="kp">Dr. Okafor checks every cat photo herself, close to two hundred a month. Field Kit should help her. Before you build anything, decide what “good enough” means. You’ll judge your own Field Kit against it.</p></div>' + ptalk("Talk about what matters more for Silver Pine: catching every lynx, or not bothering Dr. Okafor with bobcats.") + '<div class="split"><div class="card"><h3>Lynx it must find</h3><p class="kp" style="font-size:14.5px">In a month with five lynx photos, Field Kit should find at least…</p>' + seg2("find", [[3, "3 of 5. Most of them is fine."], [4, "4 of 5. Almost all."], [5, "All 5. Never miss one."]]) + '</div><div class="card"><h3>False alarms allowed</h3><p class="kp" style="font-size:14.5px">In a month with seven bobcat photos, it may call at most…</p>' + seg2("fa", [[0, "0 bobcats a lynx."], [1, "1 bobcat a lynx."], [2, "2 bobcats a lynx."]]) + "</div></div>");
+    body('<div><h2 class="kh">What should Field Kit be able to do?</h2><p class="kp">Dr. Okafor checks every photo of a wild cat herself, close to two hundred a month. Field Kit should help her. Before you build anything, decide what “good enough” means. You will test Field Kit on sixteen July photos that she has already checked: five of grown lynx, ten of bobcats, and one more you’ll meet later. Your goal says how well it must do on them.</p></div>' + ptalk("Talk about what matters more for Silver Pine: catching every lynx, or not bothering Dr. Okafor with bobcats.") + '<div class="split"><div class="card"><h3>Lynx it must find</h3><p class="kp" style="font-size:14.5px">Of the five July photos of grown lynx, Field Kit should find at least…</p>' + seg2("find", [[3, "3 of 5. Most of them is fine."], [4, "4 of 5. Almost all."], [5, "All 5. Never miss one."]]) + '</div><div class="card"><h3>False alarms allowed</h3><p class="kp" style="font-size:14.5px">Of the ten July photos of bobcats, it may call at most…</p>' + seg2("fa", [[0, "0 bobcats a lynx."], [1, "1 bobcat a lynx."], [2, "2 bobcats a lynx."]]) + "</div></div>");
     document.querySelectorAll(".gopts").forEach((g) => g.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { G.goal[g.dataset.k] = +b.dataset.v; g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); })));
     nextBtn("This is our goal", () => { if (G.goal.find == null || G.goal.fa == null) { $("kHint").textContent = "Pick one of each."; $("kHint").className = "hint err"; return; } closeKit(); });
   }
 
   /* ---- K3: choose and label the training photos ---- */
   function kitData(improve) {
-    const cap = improve ? 16 : 10, chosen = new Map(improve ? G.cur.map((k) => [k, ALLP[k].cls]) : (G.sel || []));
-    const verified = new Set(improve ? G.cur : []);
-    let src = 0, season = "all";
-    body('<div><h2 class="kh">' + (improve ? "Change what Field Kit learns from" : "Choose Field Kit’s training photos") + '</h2><p class="kp">' + (improve ? "Add, remove or swap photos, then train a new version. You can now ask two other stations for photos too. Every version you train is saved below, so you can compare." : "This is Silver Pine’s photo archive. Pick the photos Field Kit will learn from and label each one. Dr. Okafor only has time to check ten labels today, so <b>choose at most ten</b>. Choose carefully: Field Kit will learn from exactly what you give it.") + "</p></div>" +
-      ptalk(improve ? "Before each version, agree on one change and say why you expect it to help. Afterwards, check whether it did." : "For every photo you put in, say why it belongs there. Take turns labeling: point to the field mark that tells you lynx or bobcat. If a photo shows neither cat, mark it <b>Not a cat</b>. It stays out of training, because you are teaching Field Kit only lynx and bobcat.") +
-      '<div class="dpick"><div class="dmain"><div class="dtabs" id="dTabs"></div><p class="kp dsrc" id="dSrc"></p><div class="dfil" id="dFil"></div><div class="review lab" id="dGrid"></div></div><aside class="card dset"><h3>Training photos · <span id="dN"></span></h3><div id="dSet"></div>' + (improve ? '<h3 style="margin-top:6px">What kinds of photos?</h3><div id="dBal"></div>' : "") + "</aside></div>" + (improve ? '<div id="dRes"></div><div class="card"><h3>Your versions</h3><div id="vLog"></div></div>' : ""));
-    $("dTabs").innerHTML = (improve ? SOURCES : SOURCES.slice(0, 1)).map((s, i) => '<button type="button" class="btn small" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + s[0] + "</button>").join("");
-    $("dTabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { src = +b.dataset.i; $("dTabs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); grid(); }));
+    const cap = 10, chosen = new Map(improve ? G.cur.map((k) => [k, ALLP[k].cls]) : (G.sel || []));
+    let season = "all";
+    body('<div><h2 class="kh">' + (improve ? "Change what Field Kit learns from" : "Choose Field Kit’s training photos") + '</h2><p class="kp">' + (improve ? "Go back to the archive. Add, remove or swap folders, then train a new version. Each version can use up to ten folders. Every version you train is saved below, so you can compare." : "This is Silver Pine’s photo archive. Dr. Okafor sorted these photos by hand over the last five years. Each card is one <b>folder</b>: 18 to 42 photos that one camera took of one kind of cat in one season. The card shows one of them. Choose <b>up to ten folders</b>. Field Kit will learn from every photo in them, and from nothing else.") + "</p></div>" +
+      ptalk(improve ? "Before each version, agree on one change and say why you expect it to help. Afterwards, check whether it did." : "For every folder you put in, say why it belongs there. Take turns choosing, and point to a field mark on the cat that a computer could learn from.") +
+      '<div class="dpick"><div class="dmain"><p class="kp dsrc" id="dSrc"></p><div class="dfil" id="dFil"></div><div class="review lab" id="dGrid"></div></div><aside class="card dset"><h3>Training photos · <span id="dN"></span></h3><div id="dSet"></div>' + (improve ? '<div id="dBal" style="margin-top:8px"></div>' : "") + "</aside></div>" + (improve ? '<div id="dRes"></div><div class="card"><h3>Your versions</h3><div id="vLog"></div></div>' : ""));
     $("dFil").innerHTML = '<span>Season:</span>' + [["all", "All"], ["winter", "Winter"], ["spring", "Spring"], ["summer", "Summer"], ["fall", "Fall"]].map((f) => '<button type="button" class="btn small" data-f="' + f[0] + '" aria-pressed="' + (f[0] === "all") + '">' + f[1] + "</button>").join("");
     $("dFil").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { season = b.dataset.f; $("dFil").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); grid(); }));
     function grid() {
-      const S = SOURCES[src]; $("dSrc").textContent = S[2];
-      const list = S[1].filter((p) => season === "all" || seasonOf(p) === season);
+      $("dSrc").textContent = "Silver Pine archive · our own cameras, 2021–2025 · sorted by Dr. Okafor";
+      const list = ARCHIVE.filter((p) => season === "all" || seasonOf(p) === season);
       $("dGrid").innerHTML = list.length ? "" : '<p class="kp">No photos from that season here.</p>';
       list.forEach((p) => {
-        const d = document.createElement("div"); d.className = "rv" + (chosen.has(p.key) ? " in" : "") + (G.skip.has(p.key) ? " out" : ""); d.dataset.k = p.key;
+        const d = document.createElement("div"); d.className = "rv" + (chosen.has(p.key) ? " in" : ""); d.dataset.k = p.key;
         const im = img(p); im.addEventListener("click", () => lightbox(p, p.cam + " · " + when(p) + " · " + seasonOf(p))); d.appendChild(im);
-        const v = chosen.get(p.key), lock = verified.has(p.key);
-        d.insertAdjacentHTML("beforeend", '<div class="meta">' + p.cam + " · " + when(p) + '</div><div class="yn" role="group" aria-label="Label for ' + p.cam + " " + when(p) + '"><button type="button" data-v="3" aria-pressed="' + (v === 3) + '">Lynx</button><button type="button" data-v="2" aria-pressed="' + (v === 2) + '">Bobcat</button><button type="button" class="nc" data-v="0" aria-pressed="' + (G.skip.has(p.key)) + '">Not a cat</button></div>' + (lock ? '<div class="truth good">In training · checked</div>' : G.skip.has(p.key) ? '<div class="truth">Left out: not a lynx or a bobcat</div>' : ""));
-        d.querySelectorAll(".yn button").forEach((b) => b.addEventListener("click", () => {
-          const val = +b.dataset.v;
-          if (val === 0) { if (G.skip.has(p.key)) G.skip.delete(p.key); else { G.skip.add(p.key); chosen.delete(p.key); verified.delete(p.key); } grid(); side(); return; }
-          G.skip.delete(p.key);
-          if (chosen.get(p.key) === val) { chosen.delete(p.key); verified.delete(p.key); }
-          else { if (!chosen.has(p.key) && chosen.size >= cap) { $("kHint").textContent = "That's " + cap + " already. Take one out first."; $("kHint").className = "hint err"; return; } chosen.set(p.key, val); if (verified.has(p.key) && val !== p.cls) verified.delete(p.key); }
+        const on = chosen.has(p.key);
+        d.insertAdjacentHTML("beforeend", '<div class="meta">' + p.cam + " · " + when(p) + " · " + BURST(p.key) + ' photos</div><div class="ftag ' + (p.cls === 3 ? "l" : "b") + '">' + LBL[p.cls] + '</div><div class="yn"><button type="button" aria-pressed="' + on + '">' + (on ? "In training ✓" : "Use for training") + "</button></div>");
+        d.querySelector(".yn button").addEventListener("click", () => {
+          if (chosen.has(p.key)) chosen.delete(p.key);
+          else { if (chosen.size >= cap) { $("kHint").textContent = "That's " + cap + " folders already. Take one out first."; $("kHint").className = "hint err"; return; } chosen.set(p.key, p.cls); }
           grid(); side();
-        }));
+        });
         $("dGrid").appendChild(d);
       });
     }
     function side() {
       const keys = Array.from(chosen.keys()), nL = keys.filter((k) => chosen.get(k) === 3).length, nB = keys.length - nL;
-      $("dN").textContent = keys.length + " of " + cap;
+      $("dN").textContent = keys.length + " of " + cap + " folders · " + photosOf(keys) + " photos";
       const th = (k) => '<span class="dth" title="' + ALLP[k].cam + '">' + PH.html(ALLP[k], { noStamp: true }) + "</span>";
-      $("dSet").innerHTML = '<div class="dgrp"><b>Lynx · ' + nL + '</b><div class="dths">' + keys.filter((k) => chosen.get(k) === 3).map(th).join("") + '</div></div><div class="dgrp"><b>Bobcat · ' + nB + '</b><div class="dths">' + keys.filter((k) => chosen.get(k) === 2).map(th).join("") + "</div></div>";
-      if (improve) balance(keys.filter((k) => isCat(ALLP[k])));
+      $("dSet").innerHTML = '<div class="dgrp"><b>Lynx · ' + photosOf(keys.filter((k) => chosen.get(k) === 3)) + ' photos</b><div class="dths">' + keys.filter((k) => chosen.get(k) === 3).map(th).join("") + '</div></div><div class="dgrp"><b>Bobcat · ' + photosOf(keys.filter((k) => chosen.get(k) === 2)) + ' photos</b><div class="dths">' + keys.filter((k) => chosen.get(k) === 2).map(th).join("") + "</div></div>";
+      if (improve) balance(keys);
       const ok = nL >= 3 && nB >= 3;
-      if (!improve) foot('<span class="hint" id="kHint">' + (ok ? "Ready when you are." : "Pick at least 3 lynx and 3 bobcats.") + '</span><button class="btn primary" id="kGo" type="button"' + (ok ? "" : " disabled") + ">Check labels with Dr. Okafor</button>");
-      else foot('<span class="hint" id="kHint">' + (ok ? "" : "Keep at least 3 lynx and 3 bobcats.") + '</span>' + (G.vers.length > 1 ? '<button class="btn" id="kDone" type="button">Choose a version</button>' : "") + '<button class="btn primary" id="kGo" type="button"' + (ok ? "" : " disabled") + ">Train v0." + (G.vers.length + 1) + "</button>");
-      $("kGo").addEventListener("click", improve ? trainNext : checkLabels);
+      if (!improve) foot('<span class="hint" id="kHint">' + (ok ? "Ready when you are." : "Pick at least 3 lynx folders and 3 bobcat folders.") + '</span><button class="btn primary" id="kGo" type="button"' + (ok ? "" : " disabled") + ">Use these to train Field Kit</button>");
+      else foot('<span class="hint" id="kHint">' + (ok ? "" : "Keep at least 3 lynx folders and 3 bobcat folders.") + '</span>' + (G.vers.length > 1 || (G.try1 && G.try1.met) ? '<button class="btn" id="kDone" type="button">' + (G.vers.length > 1 ? "Choose a version" : "Keep v0.1") + "</button>" : "") + '<button class="btn primary" id="kGo" type="button"' + (ok ? "" : " disabled") + ">Train v0." + (G.vers.length + 1) + "</button>");
+      $("kGo").addEventListener("click", improve ? trainNext : useThese);
       if ($("kDone")) $("kDone").addEventListener("click", choose);
     }
+    // What to look at while improving: what the last version still gets wrong, and what is in the photos now chosen.
     function balance(keys) {
-      const c = comp(keys), cell = (n) => '<td class="' + (n === 0 ? "zero" : n < 2 ? "low" : "") + '"><b>' + n + "</b></td>";
-      $("dBal").innerHTML = '<table class="bal"><tr><th></th><th>In snow</th><th>No snow</th></tr><tr><th>Lynx</th>' + cell(c.sl) + cell(c.ul) + "</tr><tr><th>Bobcat</th>" + cell(c.sb) + cell(c.ub) + "</tr></table>";
+      const last = G.vers[G.vers.length - 1], m = last.m, A = G.audit || {};
+      const wrong = GROWN.concat(JBOB).filter((p) => (probOf(m, p) >= 0.5) !== isLynx(p)), wl = wrong.filter(isLynx).length, wb = wrong.length - wl;
+      const th = (p) => '<span class="dth" title="Really a ' + (isLynx(p) ? "lynx" : "bobcat") + '">' + PH.html(p, { noStamp: true }) + "</span>";
+      $("dBal").innerHTML = '<h3>' + (wrong.length ? "What v" + last.v + " gets wrong in July" : "v" + last.v + " in July") + '</h3>' + (wrong.length ? '<p class="kp" style="font-size:13.5px;margin:0 0 6px">' + [wl ? wl + " lynx it called bobcat" + (wl > 1 ? "s" : "") : "", wb ? wb + " bobcat" + (wb > 1 ? "s" : "") + " it called lynx" : ""].filter(Boolean).join(", ") + '. What kind of photos are they?</p><div class="dths">' + wrong.map(th).join("") + "</div>" : '<p class="kp" style="font-size:13.5px;margin:0">It gets every July photo right.</p>') +
+        (A.byFolder && A.byFolder.length ? '<p class="kp" style="font-size:13.5px;margin:8px 0 0"><b>Your audit of v0.1:</b> ' + A.byFolder.map((f) => esc(f.name) + " " + f.right + " of " + f.total).join(" · ") + "</p>" : "") +
+        (trapped() ? '<h3 style="margin-top:12px">What is in the background now</h3>' + BOARD.bgTable(keys, "bal") + '<p class="kp" style="font-size:13.5px;margin:6px 0 0">Photos in the folders you have chosen right now. Compare the lynx row with the bobcat row.</p>' : "");
     }
-    // Dr. Okafor checks labels: wrong labels are fixed, photos that aren't cats are taken out.
-    function okaforCheck() {
-      const notes = []; let right = 0, total = 0;
-      Array.from(chosen.keys()).forEach((k) => {
-        if (verified.has(k)) return;
-        const p = ALLP[k], v = chosen.get(k); total++;
-        if (!isCat(p)) { chosen.delete(k); notes.push([k, "Not a cat: a " + (p.cls === 1 ? "deer" : "photo with no animal") + ". Taken out."]); return; }
-        if (v !== p.cls) { chosen.set(k, p.cls); notes.push([k, "Dr. Okafor: this is a " + LBL[p.cls].toLowerCase() + ". Fixed."]); } else right++;
-        verified.add(k);
-      });
-      return { notes, right, total };
-    }
-    function checkLabels() {
-      const r = okaforCheck(); G.labRight = r.right; G.labTotal = r.total; G.sel = Array.from(chosen.entries());
-      G.cur = Array.from(chosen.keys()); G.train = G.cur.map((k) => ({ key: k, y: chosen.get(k) === 3 ? 1 : 0 }));
-      const nL = G.train.filter((t) => t.y).length;
-      body('<div><h2 class="kh">Dr. Okafor checked your labels</h2><p class="kp">You agreed on ' + r.right + " of " + r.total + ". " + (r.notes.length ? "She fixed the rest before training, because Field Kit copies whatever its labels say." : "Nothing to fix.") + "</p></div>" + (r.notes.length ? '<div class="review">' + r.notes.map((n) => '<div class="rv">' + PH.html(ALLP[n[0]]) + '<div class="truth bad">' + esc(n[1]) + "</div></div>").join("") + "</div>" : "") + '<div class="card"><h3>Field Kit will learn from ' + G.train.length + " photos</h3><p class=\"kp\" style=\"font-size:15px\">" + nL + " lynx and " + (G.train.length - nL) + ' bobcats.</p><div class="strip">' + G.cur.map((k) => '<div class="sth">' + PH.html(ALLP[k], { noStamp: true }) + "</div>").join("") + "</div></div>");
-      if (nL < 3 || G.train.length - nL < 3) { foot('<span class="hint err">After the fixes you need at least 3 lynx and 3 bobcats.</span><button class="btn primary" id="kGo" type="button">Back to the archive</button>'); $("kGo").addEventListener("click", () => kitData(false)); return; }
-      nextBtn("Use these to teach Field Kit");
+    function useThese() {
+      G.sel = Array.from(chosen.entries()); G.cur = Array.from(chosen.keys()); G.train = G.cur.map((k) => ({ key: k, y: chosen.get(k) === 3 ? 1 : 0 }));
+      closeKit();
     }
     function trainNext() {
-      const r = okaforCheck(), keys = Array.from(chosen.keys()).filter((k) => isCat(ALLP[k]));
-      const prev = G.vers[G.vers.length - 1], m = fitModel(keys.map((k) => ({ key: k, y: chosen.get(k) === 3 ? 1 : 0 })), 800), e = evalModel(m);
+      const keys = Array.from(chosen.keys());
+      const prev = G.vers[G.vers.length - 1], m = fitModel(keys.map((k) => ({ key: k, y: chosen.get(k) === 3 ? 1 : 0 })), ROUNDS), e = evalModel(m);
       const add = keys.filter((k) => prev.keys.indexOf(k) < 0), rem = prev.keys.filter((k) => keys.indexOf(k) < 0);
-      const desc = (ks) => { const c = comp(ks), out = []; if (c.sl) out.push(c.sl + " snowy lynx"); if (c.ul) out.push(c.ul + " lynx without snow"); if (c.sb) out.push(c.sb + " snowy bobcat" + (c.sb > 1 ? "s" : "")); if (c.ub) out.push(c.ub + " bobcat" + (c.ub > 1 ? "s" : "") + " without snow"); return out.join(", "); };
-      const diff = (add.length ? "+ " + desc(add) : "") + (add.length && rem.length ? "; " : "") + (rem.length ? "− " + desc(rem) : "") || "No change in photos";
-      const v = { v: "0." + (G.vers.length + 1), keys, m, n: keys.length, found: e.found, fa: e.fa, met: e.met, diff, fixes: r.notes.length };
+      const desc = (ks) => { if (!trapped()) return ks.length + " folder" + (ks.length > 1 ? "s" : "") + " (" + ks.map((k) => LBL[ALLP[k].cls].toLowerCase() + ", " + when(ALLP[k]).toLowerCase()).join("; ") + ")"; const c = comp(ks), out = []; if (c.sl) out.push(c.sl + " photos of lynx in snow"); if (c.ul) out.push(c.ul + " photos of lynx without snow"); if (c.sb) out.push(c.sb + " photos of bobcats in snow"); if (c.ub) out.push(c.ub + " photos of bobcats without snow"); return out.join(", "); };
+      const diff = (add.length ? "+ " + desc(add) : "") + (add.length && rem.length ? "; " : "") + (rem.length ? "− " + desc(rem) : "") || "No change in folders";
+      const v = { v: "0." + (G.vers.length + 1), keys, m, n: photosOf(keys), found: e.found, fa: e.fa, met: e.met, diff };
       G.vers.push(v); G.cur = keys; G.fixTries = G.vers.length - 1;
       $("kver").textContent = "v" + v.v + " · lynx or bobcat?";
-      $("dRes").innerHTML = '<div class="card"><h3>Training v' + v.v + " · " + keys.length + ' photos</h3><div class="split"><div><div id="wtsN">' + weightsHTML(prev.m.w) + '</div></div><div id="dOut"><p class="kp">Training…</p></div></div></div>';
+      $("dRes").innerHTML = '<div class="card"><h3>Training v' + v.v + " · " + photosOf(keys) + ' photos</h3><div class="split"><div>' + graphHTML("tGraphN", photosOf(keys)) + '</div><div id="dOut"><p class="kp">Training…</p></div></div></div>';
       $("dRes").scrollIntoView({ block: "start", behavior: calm() ? "auto" : "smooth" });
       foot('<span class="hint">Training…</span>');
-      animateTraining(m, $("wtsN"), () => {}, () => {
-        $("dOut").innerHTML = (r.notes.length ? '<p class="note" style="margin:0 0 8px">Dr. Okafor fixed ' + r.notes.length + " label" + (r.notes.length > 1 ? "s" : "") + " first.</p>" : "") + '<div class="score2"><div class="stat"><span>July lynx found</span><b>' + e.found + ' of 5</b></div><div class="stat"><span>July bobcats called lynx</span><b>' + e.fa + ' of 7</b></div></div><p class="kp" style="font-size:15px">' + (e.met ? "<b>This version meets your goal.</b> " : "<b>Not yet at your goal</b> (" + goalTxt() + "). ") + "Field Kit leans hardest on <b>" + FN[topClue(m.w)][1] + "</b>.</p>";
+      animateTraining(m, $("tGraphN"), () => {}, () => {
+        $("dOut").innerHTML = '<div class="score2"><div class="stat"><span>July lynx found</span><b>' + e.found + ' of 5</b></div><div class="stat"><span>July bobcats called lynx</span><b>' + e.fa + " of " + JBOB.length + '</b></div></div><p class="kp" style="font-size:15px">' + (e.met ? "<b>This version meets your goal.</b> " : "<b>Not yet at your goal</b> (" + goalTxt() + "). ") + "On its own training photos: " + m.snaps[m.snaps.length - 1].right + " of " + m.n + " right.</p>";
         log(); grid(); side();
       });
     }
     function log() {
-      $("vLog").innerHTML = '<table class="vlog"><tr><th>Version</th><th>Photos</th><th>What changed</th><th>Lynx found</th><th>False alarms</th><th>Goal</th></tr>' + G.vers.map((v) => "<tr><td><b>v" + v.v + "</b></td><td>" + v.n + "</td><td>" + esc(v.diff) + "</td><td>" + v.found + " of 5</td><td>" + v.fa + " of 7</td><td>" + (v.met ? "✓ met" : "–") + "</td></tr>").join("") + "</table>";
+      $("vLog").innerHTML = '<table class="vlog"><tr><th>Version</th><th>Photos</th><th>What changed</th><th>Lynx found</th><th>False alarms</th><th>Goal</th></tr>' + G.vers.map((v) => "<tr><td><b>v" + v.v + "</b></td><td>" + v.n + "</td><td>" + esc(v.diff) + "</td><td>" + v.found + " of 5</td><td>" + v.fa + " of " + JBOB.length + "</td><td>" + (v.met ? "✓ met" : "–") + "</td></tr>").join("") + "</table>";
     }
     function choose() {
       $("dRes").innerHTML = '<div class="card" id="dChoose"><h3>Which version should Silver Pine use?</h3><p class="kp" style="font-size:15px">Pick one. You can keep training if none is good enough yet.</p><div class="tmopts">' + G.vers.map((v, i) => '<button type="button" class="choice" data-i="' + i + '" aria-pressed="false">v' + v.v + ": " + v.found + " of 5 lynx, " + v.fa + " false alarm" + (v.fa === 1 ? "" : "s") + (v.met ? " · meets your goal" : "") + "</button>").join("") + "</div></div>";
@@ -754,40 +767,27 @@
     grid(); side(); if (improve) log();
   }
   const LBL = { 3: "Lynx", 2: "Bobcat" };
-  function labReaction() {
-    const r = G.labRight, t = G.labTotal;
-    if (r === t) return "All " + t + " of your labels match my calls. You'd make good field biologists.";
-    if (t - r <= 2) return "We agreed on " + r + " of " + t + ". I fixed the others. Even experts disagree on some of these.";
-    return "We agreed on " + r + " of " + t + ". That's normal on a first try. I fixed the rest, because Field Kit will copy whatever the labels say, mistakes included.";
-  }
 
-  /* ---- K4: measure and train ---- */
+  /* ---- K4: train ---- */
   function kitTrain() {
-    const L = G.cur.filter((k) => ALLP[k].cls === 3), B = G.cur.filter((k) => ALLP[k].cls === 2), demo = [L[0], B[0], L[1], B[1]].filter(Boolean).map((k) => ALLP[k]), N = G.train.length;
-    body('<div><h2 class="kh">How Field Kit sees a photo</h2><p class="kp">Field Kit can\'t see a cat. It measures nine things in every photo and turns each one into a number from 0 to 100. Pick one of your photos.</p></div><div class="split w"><div class="card"><div id="tImg"></div><div class="pick" id="tPick"></div></div><div class="card"><h3>Field Kit\'s nine measurements</h3><div id="tBars"></div><p class="note">Nobody told Field Kit which of these matter. Training decides how much each one counts.</p></div></div>');
-    demo.forEach((p, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Photo " + (i + 1)); b.appendChild(img(p, { noStamp: true })); b.addEventListener("click", () => sel(i)); $("tPick").appendChild(b); });
-    function sel(i) {
-      $("tPick").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-      $("tImg").innerHTML = PH.html(demo[i]);
-      const x = PH.feat(demo[i].key);
-      const row = (j) => '<div class="clue"><span>' + FN[j][1] + '</span><span class="bar"><i style="width:0%" data-w="' + Math.round(x[j] * 100) + '"></i></span><span class="v">' + Math.round(x[j] * 100) + "</span></div>";
-      $("tBars").innerHTML = '<div class="fgrp">The whole picture</div><div class="clues">' + [0, 1, 2].map(row).join("") + '</div><div class="fgrp">The animal <span class="muted">(higher = more lynx-like)</span></div><div class="clues">' + [3, 4, 5, 6, 7, 8].map(row).join("") + "</div>";
-      requestAnimationFrame(() => requestAnimationFrame(() => $("tBars").querySelectorAll("i[data-w]").forEach((el) => { el.style.width = el.dataset.w + "%"; })));
-    }
-    sel(0);
-    $("kitbody").insertAdjacentHTML("beforeend", ptalk("Before you train: which measurement does your team think will count the most?" + '<div class="fpick" id="fPick">' + FN.map((f, j) => '<button type="button" class="btn small" data-j="' + j + '" aria-pressed="' + (G.featGuess === j) + '">' + f[1] + "</button>").join("") + "</div>"));
-    $("fPick").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { G.featGuess = +b.dataset.j; $("fPick").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("kHint").textContent = ""; }));
-    nextBtn("Train Field Kit", () => { if (G.featGuess == null) { $("kHint").textContent = "Agree on a prediction first."; $("kHint").className = "hint err"; $("fPick").scrollIntoView({ block: "nearest" }); return; } train(); });
+    const L = G.cur.filter((k) => ALLP[k].cls === 3), B = G.cur.filter((k) => ALLP[k].cls === 2), N = photosOf(G.cur);
+    const th = (k) => '<span class="dth" title="' + ALLP[k].cam + '">' + PH.html(ALLP[k], { noStamp: true }) + "</span>";
+    body('<div><h2 class="kh">Ready to train</h2><p class="kp">Field Kit starts out knowing nothing about cats. It will go through your ' + N + ' photos again and again. Each round it guesses “lynx” or “bobcat” for every photo, checks Dr. Okafor’s answer, and adjusts itself a little. It does this 800 times.</p></div>' +
+      '<div class="split w"><div class="card"><h3>Lynx · ' + photosOf(L) + ' photos in ' + L.length + ' folders</h3><div class="dths big">' + L.map(th).join("") + '</div></div><div class="card"><h3>Bobcat · ' + photosOf(B) + ' photos in ' + B.length + ' folders</h3><div class="dths big">' + B.map(th).join("") + "</div></div></div>" +
+      ptalk("Look at your photos one more time. If these were the only photos you had ever seen, how would you describe a lynx? And a bobcat?"));
+    nextBtn("Train Field Kit", train);
     function train() {
-      G.m1 = fitModel(G.train, 800);
+      G.m1 = fitModel(G.train, ROUNDS);
       const e = evalModel(G.m1);
       G.vers = [{ v: "0.1", keys: G.cur.slice(), m: G.m1, n: N, found: e.found, fa: e.fa, met: e.met, diff: "First version" }];
       $("kver").textContent = "v0.1 · lynx or bobcat?";
-      body('<div><h2 class="kh">Training Field Kit</h2><p class="kp">Field Kit starts with every measurement counting zero. It guesses each of your ' + N + ' photos, checks your label, and nudges each measurement a little toward the right answer. Then it does it again. 800 rounds.</p></div><div class="split w"><div class="card"><h3>How much each measurement counts</h3><div id="wts">' + weightsHTML(new Array(9).fill(0)) + '</div></div><div class="card"><h3>Progress</h3><div class="readout">Round <b id="tStep">0</b> of 800</div><div class="big" id="tRight">0<small>of ' + N + ' right</small></div><p class="kp" id="tNote" style="font-size:14px"></p></div></div>');
+      body('<div><h2 class="kh">Training Field Kit</h2><p class="kp">Each round, Field Kit guesses every one of your ' + N + ' photos, checks Dr. Okafor’s answers, and adjusts itself. The line shows how many of these photos it gets right. This is how it learns, not a test.</p></div><div class="split w"><div class="card"><h3>Photos it learns from: how many it gets right</h3>' + graphHTML("tGraph", N) + '</div><div class="card"><h3>Progress</h3><div class="readout">Round <b id="tStep">0</b> of ' + ROUNDS + '</div><div class="big" id="tRight">0<small>of ' + N + ' right</small></div><div id="tNote"></div></div></div>');
       foot('<span class="hint">Training…</span>');
-      animateTraining(G.m1, $("wts"), (s) => { $("tStep").textContent = s.s; $("tRight").innerHTML = s.right + "<small>of " + N + " right</small>"; }, () => {
+      animateTraining(G.m1, $("tGraph"), (s) => { $("tStep").textContent = s.s; $("tRight").innerHTML = s.right + "<small>of " + N + " right</small>"; }, () => {
         G.trainRight = G.m1.snaps[G.m1.snaps.length - 1].right;
-        $("tNote").innerHTML = "Field Kit leans hardest on: <b>" + FN[topClue(G.m1.w)][1] + "</b>." + (G.featGuess != null ? " Your team predicted: <b>" + FN[G.featGuess][1] + "</b>." : "");
+        const all = G.trainRight === N;
+        const first = G.m1.snaps.find((x) => x.right === G.trainRight);
+        $("tNote").innerHTML = '<p class="kp" style="font-size:15px">Field Kit now gets <b>' + (all ? "all " + N : G.trainRight + " of " + N) + "</b> training photos right. It got there by round " + first.s + ".</p>" + ptalk((all ? "It got all its training photos right." : "It gets " + G.trainRight + " of its " + N + " training photos right.") + " On new photos it has never seen, do you think it will do as well? Why?");
         nextBtn("Done");
       });
     }
@@ -795,7 +795,7 @@
 
   /* ---- K5: try it on July ---- */
   function kitTry() {
-    body('<div><h2 class="kh">The July photos</h2><p class="kp">Thirteen wild cats from three cameras. Field Kit has never seen any of them. Your goal: ' + goalTxt() + ".</p></div><div class=\"review\" id=\"try\"></div>");
+    body('<div><h2 class="kh">The July photos</h2><p class="kp">Sixteen photos of wild cats from the three cameras by Route 9 this July. Dr. Okafor has checked every one, so we know the answers. Field Kit has never seen any of them. Your goal: ' + goalTxt() + ".</p></div><div class=\"review\" id=\"try\"></div>");
     JULY.forEach((p) => {
       const d = document.createElement("div"); d.className = "rv"; d.dataset.k = p.key;
       const im = img(p); im.addEventListener("click", () => lightbox(p)); d.appendChild(im);
@@ -810,82 +810,74 @@
       cards.forEach((d, i) => setTimeout(() => { const f = d.querySelector(".fk"); f.hidden = false; f.className = "fk " + (pr[i] >= 0.5 ? "l" : "b"); f.textContent = "Field Kit: " + verdict(pr[i]); }, calm() ? 0 : i * 120));
       setTimeout(() => {
         if (G.try1.camMiss) { const c = $("try").querySelector('[data-k="lynx_cam"]'); c.classList.add("flagme"); c.insertAdjacentHTML("afterbegin", '<span class="sticky stk">Look at the ears!</span>'); c.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); }
-        $("kitbody").insertAdjacentHTML("beforeend", '<div class="card"><h3>Dr. Okafor checked the answers</h3><div class="score2"><div class="stat"><span>Grown lynx found</span><b>' + e.found + ' of 5</b></div><div class="stat"><span>Bobcats called lynx</span><b>' + e.fa + ' of 7</b></div></div><p class="kp" style="font-size:15px">' + (e.met ? "<b>That meets your goal.</b>" : "<b>That misses your goal</b> (" + goalTxt() + ").") + "</p></div>");
+        $("kitbody").insertAdjacentHTML("beforeend", '<div class="card"><h3>Dr. Okafor checked the answers</h3><div class="score2"><div class="stat"><span>Grown lynx found</span><b>' + e.found + ' of 5</b></div><div class="stat"><span>Bobcats called lynx</span><b>' + e.fa + " of " + JBOB.length + '</b></div></div><p class="kp" style="font-size:15px">' + (e.met ? "<b>That meets your goal.</b>" : "<b>That misses your goal</b> (" + goalTxt() + ").") + "</p></div>");
         nextBtn("Done");
       }, calm() ? 0 : JULY.length * 120 + 300);
     });
   }
 
-  /* ---- K6: look inside, then audit Field Kit in five steps (after Morales-Navarro et al., 2025) ---- */
+  /* ---- K6: audit Field Kit in five steps (after Morales-Navarro et al., 2025) ---- */
   const AUDIT = ["Hypothesis", "Test photos", "Run", "Count", "Report"];
-  const HYPS = [["snow", "Field Kit thinks snow means lynx."], ["place", "Field Kit looks at the background, not the cat."], ["cat", "Field Kit really learned the cat's field marks."]];
   function kitWhy() {
-    const m = G.m1, top = topClue(m.w), place = top < 3, ks = G.cur, L = ks.filter((k) => ALLP[k].cls === 3), B = ks.filter((k) => ALLP[k].cls === 2);
-    const POOL = NORTH.concat(COUNTY);
+    const m = G.m1, ks = G.cur, L = ks.filter((k) => ALLP[k].cls === 3), B = ks.filter((k) => ALLP[k].cls === 2);
     G.audit = G.audit || { hyp: null, keys: [], right: null, total: null, support: null, text: "" };
     const A = G.audit;
-    const strip = (a) => a.map((k) => '<div class="sth' + (isSnow(ALLP[k]) ? " snowy" : "") + '">' + PH.html(ALLP[k], { noStamp: true }) + "</div>").join("");
+    const wrongJ = GROWN.concat(JBOB).filter((p) => (probOf(m, p) >= 0.5) !== isLynx(p)), trap = trapped();
+    const strip = (a) => a.map((k) => '<div class="sth">' + PH.html(ALLP[k], { noStamp: true }) + "</div>").join("");
     const stepper = (i) => '<ol class="astep">' + AUDIT.map((s, j) => '<li class="' + (j < i ? "done" : j === i ? "on" : "") + '"><b>' + (j + 1) + "</b>" + s + "</li>").join("") + "</ol>";
-    body('<div><div class="eyebrow">Part 3 · Audit your Field Kit</div><h2 class="kh">What did Field Kit really learn?</h2><p class="kp">Real AI auditors can’t just ask a program what it learned. They make a hypothesis, choose inputs that test it, and watch what comes out. You will do the same thing in five steps.</p></div><div id="aStep">' + stepper(0) + "</div>" + (G.guess ? '<div class="myguess"><span>Our guess from last class</span>' + esc(G.guess) + "</div>" : "") +
-      '<div class="split w"><div class="card"><h3>Inside Field Kit 0.1</h3>' + weightsHTML(m.w, top) + '</div><div class="card"><h3>It leans hardest on: ' + FN[top][1] + '</h3><p class="kp" style="font-size:15px">Is that a mark on the cat, or something about where the photo was taken?</p><div class="opts" id="wQ"><button type="button" class="btn" data-a="cat">The cat</button><button type="button" class="btn" data-a="place">The place</button></div><p class="kp" id="wFb" aria-live="polite" style="font-size:15px"></p></div></div><div id="wMore"></div>');
-    foot('<span class="hint">Pick an answer.</span>');
-    $("wQ").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
-      const ok = (b.dataset.a === "place") === place;
-      $("wQ").querySelectorAll("button").forEach((x) => { x.disabled = true; }); b.classList.add("primary");
-      $("wFb").innerHTML = place ? (ok ? "<b>Right, the place.</b> " : "<b>Look again.</b> ") + FN[top][1] + " tells you where and when the photo was taken, not which cat is in it." : (ok ? "<b>Right, the cat.</b> " : "<b>Look again.</b> ") + FN[top][1] + " is a real field mark.";
-      foot('<span class="hint">Work through the five audit steps.</span>');
-      step1();
-    }));
+    body('<div><div class="eyebrow">Part 3 · Audit your Field Kit</div><h2 class="kh">What did Field Kit really learn?</h2><p class="kp">Real AI auditors can’t just ask a program what it learned. They make a hypothesis, choose inputs that test it, and watch what comes out. You will do the same thing in five steps.</p></div><div id="aStep">' + stepper(0) + "</div>" + (G.guess ? '<div class="myguess"><span>Our guess from Part 2</span>' + esc(G.guess) + "</div>" : "") +
+      '<div class="card"><h3>' + (wrongJ.length ? "What Field Kit 0.1 got wrong in July" : "Field Kit 0.1 got every July photo right") + "</h3>" + (wrongJ.length ? '<div class="review mini">' + wrongJ.map((p) => '<div class="rv"><span class="mimg">' + PH.html(p, { noStamp: true }) + '</span><div class="meta">Really a ' + (isLynx(p) ? "lynx" : "bobcat") + '</div><div class="fk ' + (isLynx(p) ? "b" : "l") + '">Field Kit: ' + (isLynx(p) ? "bobcat" : "lynx") + "</div></div>").join("") + "</div>" : '<p class="kp" style="font-size:15px;margin:0">Sixteen photos is not many. An audit checks whether that holds on more photos.</p>') + '</div><div id="wMore"></div>');
+    foot('<span class="hint">Work through the five audit steps.</span>');
     const go = (id) => { const el = $(id); if (el) el.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); };
     function step1() {
       const c = comp(ks);
-      $("wMore").innerHTML = '<div class="card"><h3>Your lynx photos · ' + c.sl + " of " + L.length + ' in snow</h3><div class="strip">' + strip(L) + '</div></div><div class="card"><h3>Your bobcat photos · ' + c.sb + " of " + B.length + ' in snow</h3><div class="strip">' + strip(B) + "</div></div>" +
-        '<div class="card astage" id="a1"><div class="anum">1</div><h3>Make a hypothesis</h3>' + ptalk("Look at your training photos together. Agree on one sentence: what do you think Field Kit learned?") + '<div class="tmopts" id="aHyp">' + HYPS.map((h) => '<button type="button" class="choice" data-v="' + h[0] + '" aria-pressed="' + (A.hyp === h[0]) + '">' + esc(h[1]) + "</button>").join("") + "</div></div><div id=\"a2wrap\"></div>";
-      $("aHyp").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { A.hyp = b.dataset.v; $("aHyp").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("aStep").innerHTML = stepper(1); step2(); }));
-      go("a1");
+      $("wMore").innerHTML = (trap ? '<div class="card"><h3>What is in the background of your training photos?</h3>' + BOARD.bgTable(ks, "bal") + "</div>" : "") + '<div class="card"><h3>Your lynx folders · ' + (c.sl + c.ul) + ' photos</h3><div class="strip">' + strip(L) + '</div></div><div class="card"><h3>Your bobcat folders · ' + (c.sb + c.ub) + ' photos</h3><div class="strip">' + strip(B) + "</div></div>" +
+        '<div class="card astage" id="a1"><div class="anum">1</div><h3>Make a hypothesis</h3>' + ptalk((wrongJ.length ? "Look at what Field Kit got wrong in July, then at your training photos." : "Field Kit got every July photo right. Look at your training photos together.") + " What do you think Field Kit learned? Agree on one sentence and write it down.") + '<textarea id="aHyp" class="atxt" maxlength="200" placeholder="We think Field Kit learned…">' + esc(A.hyp || G.guess || "") + '</textarea><div class="row"><span class="msg" id="hMsg"></span><button type="button" class="btn primary" id="hGo">Next: choose test folders</button></div></div><div id="a2wrap"></div>';
+      $("hGo").addEventListener("click", () => { const v = $("aHyp").value.trim(); if (v.length < 8) { $("hMsg").className = "msg err"; $("hMsg").textContent = "Write your idea first."; return; } A.hyp = v; $("hMsg").className = "msg"; $("hMsg").textContent = ""; $("aStep").innerHTML = stepper(1); step2(); });
     }
+    step1();
     function step2() {
       if ($("a2")) return;
-      const want = A.hyp === "cat" ? "If you are right, Field Kit should get all of them right, even the tricky ones." : "If you are right, which photos should fool Field Kit? Pick those, and a few that shouldn’t.";
-      $("a2wrap").innerHTML = '<div class="card astage" id="a2"><div class="anum">2</div><h3>Choose your test photos</h3><p class="kp" style="font-size:15px">Field Kit has never seen these six photos: summer lynx from North Ridge Research Station and winter bobcats from the county’s road cameras. ' + want + ' Pick at least two.</p><div class="apool" id="aPool"></div><div class="row"><span class="msg" id="aMsg"></span><button type="button" class="btn primary" id="aRun">Run the test</button></div></div><div id="a3wrap"></div>';
-      POOL.forEach((p) => {
-        const d = document.createElement("button"); d.type = "button"; d.className = "apick"; d.setAttribute("aria-pressed", A.keys.indexOf(p.key) >= 0);
-        d.appendChild(img(p, { noStamp: true }));
-        d.insertAdjacentHTML("beforeend", '<span class="atag">' + (p.cls === 3 ? "Lynx" : "Bobcat") + " · " + (isSnow(p) ? "snow" : "no snow") + "</span>");
-        d.addEventListener("click", () => { const i = A.keys.indexOf(p.key); if (i >= 0) A.keys.splice(i, 1); else A.keys.push(p.key); d.setAttribute("aria-pressed", i < 0); $("aMsg").textContent = A.keys.length + " chosen"; $("aMsg").className = "msg"; });
+      const want = "Which photos would show whether your idea is right?";
+      $("a2wrap").innerHTML = '<div class="card astage" id="a2"><div class="anum">2</div><h3>Choose your test folders</h3><p class="kp" style="font-size:15px">The research station keeps these four folders for testing only, so Field Kit has never seen any of their photos. ' + want + ' Pick at least two folders.</p><div class="apool fold" id="aPool"></div><div class="row"><span class="msg" id="aMsg"></span><button type="button" class="btn primary" id="aRun">Run the test</button></div></div><div id="a3wrap"></div>';
+      STATION.forEach((F) => {
+        const d = document.createElement("button"); d.type = "button"; d.className = "apick fold"; d.setAttribute("aria-pressed", A.keys.indexOf(F.id) >= 0);
+        d.insertAdjacentHTML("beforeend", '<span class="fthumbs">' + F.ps.map((p) => PH.html(p, { noStamp: true })).join("") + '</span><span class="atag">' + fname(F) + " · " + F.n + " photos</span>");
+        d.addEventListener("click", () => { const i = A.keys.indexOf(F.id); if (i >= 0) A.keys.splice(i, 1); else A.keys.push(F.id); d.setAttribute("aria-pressed", i < 0); $("aMsg").textContent = A.keys.length + " chosen"; $("aMsg").className = "msg"; });
         $("aPool").appendChild(d);
       });
-      $("aRun").addEventListener("click", () => { if (A.keys.length < 2) { $("aMsg").className = "msg err"; $("aMsg").textContent = "Pick at least two photos."; return; } step3(); });
+      $("aRun").addEventListener("click", () => { if (A.keys.length < 2) { $("aMsg").className = "msg err"; $("aMsg").textContent = "Pick at least two folders."; return; } step3(); });
       go("a2");
     }
     function step3() {
       $("aRun").disabled = true; $("aPool").querySelectorAll("button").forEach((b) => { b.disabled = true; });
       $("aStep").innerHTML = stepper(2);
-      const tests = A.keys.map((k) => { const p = ALLP[k], pr = probOf(m, p); return { p, pr, ok: (pr >= 0.5) === isLynx(p) }; });
-      A.right = tests.filter((t) => t.ok).length; A.total = tests.length;
-      G.snowFooled = tests.filter((t) => !isLynx(t.p) && isSnow(t.p) && !t.ok).length;
-      $("a3wrap").innerHTML = '<div class="card astage" id="a3"><div class="anum">3</div><h3>Run Field Kit on your test photos</h3><div class="vs" id="aRes"></div></div><div id="a4wrap"></div>';
+      const tests = A.keys.map((id) => { const F = stationOf(id), r = testFolder(m, F); return { F, right: r.right, total: r.total }; });
+      A.right = tests.reduce((a, t) => a + t.right, 0); A.total = tests.reduce((a, t) => a + t.total, 0);
+      A.byFolder = tests.map((t) => ({ id: t.F.id, name: fname(t.F), right: t.right, total: t.total }));
+      G.snowFooled = tests.filter((t) => t.F.cls === 2 && t.F.snow).reduce((a, t) => a + t.total - t.right, 0);
+      $("a3wrap").innerHTML = '<div class="card astage" id="a3"><div class="anum">3</div><h3>Run Field Kit on your test folders</h3><div class="vs" id="aRes"></div></div><div id="a4wrap"></div>';
       tests.forEach((t, i) => {
-        const d = document.createElement("div"); d.className = "rv"; d.appendChild(img(t.p));
-        d.insertAdjacentHTML("beforeend", '<div class="meta">' + (isLynx(t.p) ? "Lynx" : "Bobcat") + " · " + t.p.cam + '</div><div class="fk" hidden></div>');
+        const d = document.createElement("div"); d.className = "rv fold";
+        d.insertAdjacentHTML("beforeend", '<span class="fthumbs">' + t.F.ps.map((p) => PH.html(p, { noStamp: true })).join("") + '</span><div class="meta">' + fname(t.F) + " · " + t.total + ' photos</div><div class="fk" hidden></div>');
         $("aRes").appendChild(d);
-        setTimeout(() => { const f = d.querySelector(".fk"); f.hidden = false; f.className = "fk " + (t.pr >= 0.5 ? "l" : "b"); f.textContent = "Field Kit: " + verdict(t.pr) + (t.ok ? "  ✓" : "  ✗"); if (!t.ok) d.classList.add("flagme"); }, calm() ? 0 : 250 + i * 260);
+        setTimeout(() => { const f = d.querySelector(".fk"); f.hidden = false; const good = t.right >= t.total / 2; f.className = "fk " + (good ? "ok" : "bad"); f.textContent = "Field Kit got " + t.right + " of " + t.total + " right" + (good ? "  ✓" : "  ✗"); if (!good) d.classList.add("flagme"); }, calm() ? 0 : 250 + i * 300);
       });
-      setTimeout(step4, calm() ? 0 : 450 + tests.length * 260);
+      setTimeout(step4, calm() ? 0 : 450 + tests.length * 300);
       go("a3");
     }
     function step4() {
       $("aStep").innerHTML = stepper(3);
       const wrong = A.total - A.right;
-      $("a4wrap").innerHTML = '<div class="card astage" id="a4"><div class="anum">4</div><h3>Count what happened</h3><div class="score2"><div class="stat"><span>Right</span><b>' + A.right + " of " + A.total + '</b></div><div class="stat"><span>Wrong</span><b>' + wrong + "</b></div></div>" + ptalk("Look at the photos Field Kit got wrong. Do they fit your hypothesis? " + '<div class="tmopts" id="aSup"><button type="button" class="choice" data-v="yes">Yes, the test supports our hypothesis.</button><button type="button" class="choice" data-v="no">No, we need a new hypothesis.</button><button type="button" class="choice" data-v="unsure">Not sure yet. We need more test photos.</button></div>') + "</div><div id=\"a5wrap\"></div>";
+      $("a4wrap").innerHTML = '<div class="card astage" id="a4"><div class="anum">4</div><h3>Count what happened</h3><div class="score2"><div class="stat"><span>Right</span><b>' + A.right + " of " + A.total + '</b></div><div class="stat"><span>Wrong</span><b>' + wrong + "</b></div></div>" + ptalk((wrong ? "Look at the result for each folder. Do they fit your hypothesis? " : "Field Kit got every test photo right. Does that fit your hypothesis? ") + '<div class="tmopts" id="aSup"><button type="button" class="choice" data-v="yes">Yes, the test supports our hypothesis.</button><button type="button" class="choice" data-v="no">No, we need a new hypothesis.</button><button type="button" class="choice" data-v="unsure">Not sure yet. We need more test photos.</button></div>') + "</div><div id=\"a5wrap\"></div>";
       $("aSup").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { A.support = b.dataset.v; $("aSup").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); step5(); }));
       go("a4");
     }
     function step5() {
       if ($("a5")) return;
       $("aStep").innerHTML = stepper(4);
-      const hyp = { snow: "learned that snow means lynx", place: "looks at the background, not the cat", cat: "learned the cat's field marks" }[A.hyp] || "learned something we still need to test";
-      const draft = A.text || ("We tested " + A.total + " new photos. Field Kit got " + (A.total - A.right) + " wrong. We think it " + hyp + ".");
+      const idea = (A.hyp || "").replace(/[.\s]+$/, "");
+      const draft = A.text || ("We tested " + A.total + " new photos from the research station. Field Kit got " + (A.total - A.right) + " wrong. " + (A.support === "yes" ? "This supports our idea: " + idea + "." : A.support === "no" ? "Our idea was: " + idea + ". The test does not support it." : "Our idea was: " + idea + ". We need more test photos to be sure."));
       $("a5wrap").innerHTML = '<div class="card astage" id="a5"><div class="anum">5</div><h3>Report your finding</h3><p class="kp" style="font-size:15px">One or two sentences the class can check. Say what you tested, what happened, and what you think it means. It goes on your Field Kit card.</p><textarea id="aTxt" maxlength="240">' + esc(draft) + "</textarea></div>";
       nextBtn("Save our audit", () => { const v = $("aTxt").value.trim(); if (v.length < 8) { $("kHint").textContent = "Write your finding first."; $("kHint").className = "hint err"; return; } A.text = v; closeKit(); });
       if (G.guess) $("a5").insertAdjacentHTML("beforeend", '<div class="myguess after"><span>Look back at our guess</span>' + esc(G.guess) + "<em>What did it get right? What would you change now?</em></div>");
@@ -900,7 +892,7 @@
   function kitUse() {
     const rows = JULY.map((p) => ({ p, pr: probOf(G.m2, p) })).sort((a, b) => b.pr - a.pr);
     G.ranked = rows;
-    body('<div><h2 class="kh">Which photos should Dr. Okafor check?</h2><p class="kp">Field Kit gives every photo a number: how sure it is that the photo shows a lynx. Use the July photos, where you know the answers, to pick a cut-off. Photos at or above it go to Dr. Okafor. Photos below it get filed as bobcats, and nobody looks at them again.</p></div>' + ptalk("Each of you picks a number on your own first. Then explain your choice to each other and agree on one.") + '<div class="split w"><div class="card"><h3>July photos, most lynx-like first</h3><div class="rank" id="rank"></div></div><div class="card thresh"><h3>Your cut-off</h3><div class="val" id="thrV"></div><input type="range" id="thr" min="5" max="95" step="5" value="50" aria-label="Cut-off"><div class="readout">July · to Dr. Okafor: <b id="thrN"></b> &nbsp; Filed as bobcat: <b id="thrF"></b></div><p class="kp" style="font-size:14.5px;margin-top:10px"><b>The rest of the summer:</b> Field Kit also scored the 350 summer cat photos that nobody has checked. At this cut-off, <b id="thrS"></b> go to Dr. Okafor and <b id="thrS2"></b> are filed as bobcats without anyone looking.</p><p class="kp" id="thrNote" style="font-size:14.5px"></p></div></div>');
+    body('<div><h2 class="kh">Which photos should Dr. Okafor check?</h2><p class="kp">Field Kit gives every photo a number: how sure it is that the photo shows a lynx. Use the July photos, where you know the answers, to pick a cut-off. Photos at or above it go to Dr. Okafor. Photos below it get filed as bobcats, and nobody looks at them again.</p></div>' + ptalk("Each of you picks a number on your own first. Then explain your choice to each other and agree on one.") + '<div class="split w"><div class="card"><h3>July photos, most lynx-like first</h3><div class="rank" id="rank"></div></div><div class="card thresh"><h3>Your cut-off</h3><div class="val" id="thrV"></div><input type="range" id="thr" min="5" max="95" step="5" value="50" aria-label="Cut-off"><div class="readout">July · to Dr. Okafor: <b id="thrN"></b> &nbsp; Filed as bobcat: <b id="thrF"></b></div><p class="kp" style="font-size:14.5px;margin-top:10px"><b>The rest of the summer:</b> Field Kit also scored the 350 summer photos that nobody has checked. At this cut-off, <b id="thrS"></b> go to Dr. Okafor and <b id="thrS2"></b> are filed as bobcats without anyone looking.</p><p class="kp" id="thrNote" style="font-size:14.5px"></p></div></div>');
     $("rank").innerHTML = rows.map((r, i) => '<div class="rk" data-i="' + i + '"><span class="th">' + PH.html(r.p, { noStamp: true }) + '</span><span class="nm">' + r.p.cam + " · " + r.p.stamp.slice(5, 10) + (r.p.night ? " · night" : "") + '</span><span class="bar"><i style="width:' + Math.round(r.pr * 100) + '%"></i></span><span class="v">' + Math.round(r.pr * 100) + "%</span></div>").join("");
     $("rank").querySelectorAll(".rk").forEach((el) => el.querySelector(".th").addEventListener("click", () => lightbox(rows[+el.dataset.i].p)));
     let moved = false;
@@ -1011,7 +1003,7 @@
   function leaveClass() { if (CL.unsub) CL.unsub(); if (CL.unsubT) CL.unsubT(); CL.unsub = CL.unsubT = null; CL.code = ""; CL.open = -1; CL.show = -1; CL.teams = []; store.set("sp3-class", ""); helpBtn(); }
   function teamDoc(stage) {
     const c1 = G.vers.length ? comp(G.vers[0].keys) : null;
-    return { cls: CL.code || "", name: name(), stage, t: Date.now(), help: !!CL.help, goal: G.goal && G.goal.find != null ? G.goal : null, pred: G.pred || null, feat: G.featGuess != null ? FN[G.featGuess][1] : null, top1: G.m1 ? FN[topClue(G.m1.w)][1] : null, comp1: c1, n1: G.vers.length ? G.vers[0].n : null, keys1: G.vers.length ? G.vers[0].keys : null, found1: G.try1 ? G.try1.found : null, fa1: G.try1 ? G.try1.fa : null, met1: G.try1 ? G.try1.met : null, guess: G.guess || null, share: G.share || {}, vers: G.vers.map((v) => ({ v: v.v, n: v.n, found: v.found, fa: v.fa, met: v.met, diff: v.diff })), chosen: G.chosen ? G.chosen.v : null, keysC: G.chosen ? G.chosen.keys : null, chosenRes: G.chosen ? G.chosen.found + " of 5 lynx · " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s") : null, cutoff: G.thr != null && stage >= 4 ? Math.round(G.thr * 100) : null, flagged: stage >= 4 && G.ranked ? G.ranked.filter((r) => r.pr >= G.thr).length : 0, found: G.found || 0, fa: G.fa || 0, missed: G.missed || 0, kitten: stage >= 5 ? !!G.kitten : null, audit: G.audit && G.audit.text ? { hyp: G.audit.hyp, text: G.audit.text, right: G.audit.right, total: G.audit.total, support: G.audit.support } : null, card: G.card || null };
+    return { cls: CL.code || "", name: name(), stage, t: Date.now(), help: !!CL.help, goal: G.goal && G.goal.find != null ? G.goal : null, pred: G.pred || null, tr1: G.m1 ? G.trainRight : null, trap: G.try1 ? trapped() : null, comp1: c1, n1: G.vers.length ? G.vers[0].n : null, keys1: G.vers.length ? G.vers[0].keys : null, found1: G.try1 ? G.try1.found : null, fa1: G.try1 ? G.try1.fa : null, met1: G.try1 ? G.try1.met : null, guess: G.guess || null, share: G.share || {}, vers: G.vers.map((v) => ({ v: v.v, n: v.n, found: v.found, fa: v.fa, met: v.met, diff: v.diff })), chosen: G.chosen ? G.chosen.v : null, keysC: G.chosen ? G.chosen.keys : null, chosenRes: G.chosen ? G.chosen.found + " of 5 lynx · " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s") : null, cutoff: G.thr != null && stage >= 4 ? Math.round(G.thr * 100) : null, flagged: stage >= 4 && G.ranked ? G.ranked.filter((r) => r.pr >= G.thr).length : 0, found: G.found || 0, fa: G.fa || 0, missed: G.missed || 0, summer: stage >= 4 && G.summer != null ? G.summer : null, kitten: stage >= 5 ? !!G.kitten : null, audit: G.audit && G.audit.text ? { hyp: G.audit.hyp, text: G.audit.text, right: G.audit.right, total: G.audit.total, support: G.audit.support } : null, card: G.card || null };
   }
   function syncTeam(stage) {
     if (!inClass()) return;
@@ -1031,24 +1023,25 @@
   function sampleTeams() {
     if (SAMPLE) return SAMPLE;
     const D = [
-      ["Maya & Theo", { find: 4, fa: 1 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_snow", "bob_lawn", "bob_ledge", "bob_flowers", "bob_forest", "bob_pounce"], [["lynx_road", "lynx_face"], ["bob_face", "bob_gray"]], 50, "same", "It only knows what lynx look like in winter.", "Maya", ["We picked the clearest lynx we could find, and they were all in winter.", "It thinks white snow means lynx.", "Adding summer lynx from North Ridge fixed the most.", "50%, because Dr. Okafor can only check a few photos."], ["snow", ["bob_snowwalk", "bob_gray", "lynx_road", "lynx_face"], "We tested two winter bobcats and two summer lynx.", "So it learned snow, not lynx.", "yes"], ["It learned that snow means lynx, because all our lynx photos were from winter.", "it found all 5 lynx. Missing a lynx is worse than giving Dr. Okafor extra photos.", "Field Kit should never file a photo away when it is close to the line, because the kittens almost got missed."]],
-      ["Jun & Priya", { find: 3, fa: 1 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_rocks", "bob_lawn", "bob_flowers", "bob_grass", "bob_log", "bob_ledge"], [["bob_rock", "bob_snowrock"]], 40, "bitworse", "It looks at the background more than the cat.", "Priya", ["We tried to get lots of different bobcats.", "It looks at the background more than the cat.", "Snowy bobcats helped, because then snow didn't mean lynx anymore.", "40%, because missing a lynx is worse than a false alarm."], ["place", ["bob_face", "lynx_autumn", "lynx_road"], "We tested one bobcat in snow and two lynx from summer and fall.", "We think it looks at the background more than the cat.", "yes"], ["It used the season in the background instead of the ears.", "it found all 5 lynx with no false alarms, which beats our goal.", "Field Kit should never decide alone on night photos, because they are hard even for people."]],
-      ["Sam, Ana & Leo", { find: 5, fa: 2 }, ["lynx_white", "lynx_snow", "lynx_rocks", "lynx_log", "bob_rock", "bob_snowrock", "bob_lawn", "bob_forest", "bob_grass"], [["lynx_road"]], 35, "bitworse", "It learned the ear tufts and the big paws.", "Ana", ["We made sure both cats were in snow and not in snow.", "It learned the ear tufts and the big paws.", "Our first one already worked. Adding more made one more false alarm.", "35%. We'd rather check more photos than miss the kittens."], ["cat", ["bob_snowwalk", "bob_gray", "lynx_road", "lynx_autumn"], "We picked photos that could trick it: snowy bobcats and summer lynx.", "We think it learned mostly ear tufts and paws.", "yes"], ["Ours didn't take the snow shortcut much, but adding more photos still gave us one more false alarm.", "it found all 5 lynx and still stayed inside our goal, even with one more false alarm.", "Field Kit should never be the only one who decides about the road, because a missed lynx can't be undone."]],
-      ["Noor & Eli", { find: 4, fa: 0 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_snow", "bob_rock", "bob_lawn", "bob_ledge", "bob_flowers", "bob_pounce"], [["lynx_road", "lynx_face", "lynx_autumn"]], 60, "same", "Lynx photos are always white.", "Eli", ["We picked the photos where you could see the ears best.", "Lynx photos are always white.", "We added three summer lynx. That changed everything.", "60%, because we didn't want any false alarms."], ["snow", ["lynx_face", "lynx_autumn"], "We only tested two summer lynx.", "We should have tested a snowy bobcat too.", "unsure"], ["Lynx photos are white, so it learned white means lynx.", "it found all 5 lynx. Its 2 false alarms miss our goal, but v0.1 found only 1 lynx.", "Field Kit should never be trusted in a new season until someone tests it."]],
-      ["Kai & Ruby", { find: 4, fa: 1 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_snow", "lynx_log", "bob_flowers", "bob_forest", "bob_pounce", "bob_grass"], [["bob_face", "bob_snowwalk"], ["lynx_road"]], 50, "worse", "It thinks anything in snow is a lynx.", "Kai", ["We chose a lot of different seasons for bobcats.", "It thinks anything in snow is a lynx.", "Bobcats in snow from the county cameras.", "50% because it's the middle."], ["snow", ["bob_face", "bob_snowwalk", "bob_gray"], "We tested three bobcats from the winter road cameras.", "Snow means lynx to it.", "yes"], ["Anything in snow looked like a lynx to it.", "it found all 5 lynx and made no false alarms.", "Field Kit should never decide alone, because Dr. Okafor checks the field marks and it can't."]]
+      ["Maya & Theo", { find: 4, fa: 1 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_snow", "bob_lawn", "bob_ledge", "bob_flowers", "bob_forest", "bob_pounce"], [[["lynx_rocks", "lynx_log"], ["lynx_ice"]], [["bob_rock", "bob_snowrock"], ["bob_forest", "bob_pounce"]]], 50, "same", "It only knows what lynx look like in snow.", "Maya", ["We picked the clearest lynx we could find, and they all had snow.", "It thinks white snow means lynx.", "Swapping in summer lynx folders fixed the most.", "50%, because Dr. Okafor can only check a few photos."], ["snow", ["sl", "wb"], "We tested lynx without snow and bobcats in snow from the research station.", "So it learned snow, not lynx.", "yes"], ["It learned that snow means lynx, because all the lynx photos in our first version had snow.", "it found all 5 lynx. Missing a lynx is worse than giving Dr. Okafor extra photos.", "Field Kit should never file a photo away when it is close to the line, because the kittens almost got missed."]],
+      ["Jun & Priya", { find: 3, fa: 1 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_rocks", "bob_lawn", "bob_flowers", "bob_grass", "bob_log", "bob_ledge"], [[["bob_rock", "bob_snowrock"], ["bob_grass", "bob_log"]]], 40, "bitworse", "It looks at the background more than the cat.", "Priya", ["We tried to get lots of different bobcats.", "It looks at the background more than the cat.", "Snowy bobcats helped, because then snow didn't mean lynx anymore.", "40%, because missing a lynx is worse than a false alarm."], ["place", ["wb", "sl", "sb"], "We tested bobcats in snow, lynx without snow and bobcats without snow.", "We think it looks at the background more than the cat.", "yes"], ["It used the season in the background instead of the ears.", "it found all 5 lynx with no false alarms, which beats our goal.", "Field Kit should never decide alone on night photos, because they are hard even for people."]],
+      ["Sam, Ana & Leo", { find: 5, fa: 2 }, ["lynx_white", "lynx_snow", "lynx_rocks", "lynx_log", "bob_rock", "bob_snowrock", "bob_lawn", "bob_forest", "bob_grass"], [[["lynx_autumn"], []]], 35, "bitworse", "It learned the ear tufts and the big paws.", "Ana", ["We made sure both cats were in snow and not in snow.", "It learned the ear tufts and the big paws.", "Our first one already worked. Adding more made two more false alarms.", "35%. We'd rather check more photos than miss the kittens."], ["cat", ["wb", "sl"], "We picked folders that could trick it: bobcats in snow and lynx without snow.", "We think it learned mostly ear tufts and paws.", "yes"], ["Ours didn't take the snow shortcut much, but adding more photos still gave us two more false alarms.", "it found all 5 lynx and still stayed inside our goal, even with two more false alarms.", "Field Kit should never be the only one who decides about the road, because a missed lynx can't be undone."]],
+      ["Noor & Eli", { find: 4, fa: 0 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_snow", "bob_rock", "bob_lawn", "bob_ledge", "bob_flowers", "bob_pounce"], [[["lynx_rocks", "lynx_log", "lynx_autumn"], ["lynx_ice", "lynx_snow"]]], 60, "same", "Lynx photos are always white.", "Eli", ["We picked the photos where you could see the ears best.", "Lynx photos are always white.", "We added three summer lynx. That changed everything.", "60%, because we didn't want any false alarms."], ["snow", ["sl", "wl"], "We only tested lynx folders.", "We should have tested snowy bobcats too.", "unsure"], ["Lynx photos are white, so it learned white means lynx.", "it found all 5 lynx. Its 2 false alarms miss our goal, but v0.1 found only 3 lynx.", "Field Kit should never be trusted in a new season until someone tests it."]],
+      ["Kai & Ruby", { find: 4, fa: 1 }, ["lynx_white", "lynx_walk", "lynx_ice", "lynx_snow", "lynx_log", "bob_flowers", "bob_forest", "bob_pounce", "bob_grass"], [[["bob_rock", "bob_snowrock"], ["bob_pounce"]], [["lynx_rocks"], ["lynx_ice"]]], 50, "worse", "It thinks anything in snow is a lynx.", "Kai", ["We chose a lot of different seasons for bobcats.", "It thinks anything in snow is a lynx.", "Bobcats in snow from the archive.", "50% because it's the middle."], ["snow", ["wb", "sb"], "We tested bobcats in snow and bobcats without snow.", "Snow means lynx to it.", "yes"], ["Anything in snow looked like a lynx to it.", "it found all 5 lynx and made no false alarms.", "Field Kit should never decide alone, because Dr. Okafor checks the field marks and it can't."]]
     ];
     SAMPLE = D.map((d, i) => {
       const fit = (ks) => fitModel(ks.map((k) => ({ key: k, y: ALLP[k].cls === 3 ? 1 : 0 })), 800);
       let keys = d[2].slice(); const vers = [];
-      const add = (ks, diff) => { const m = fit(ks), e = evalModel(m, d[1]); vers.push({ v: "0." + (vers.length + 1), n: ks.length, found: e.found, fa: e.fa, met: e.met, diff, m, keys: ks.slice() }); };
+      const add = (ks, diff) => { const m = fit(ks), e = evalModel(m, d[1]); vers.push({ v: "0." + (vers.length + 1), n: photosOf(ks), found: e.found, fa: e.fa, met: e.met, diff, m, keys: ks.slice() }); };
       add(keys, "First version");
-      d[3].forEach((a) => { keys = keys.concat(a); const c = comp(a), out = []; if (c.ul) out.push(c.ul + " lynx without snow"); if (c.sb) out.push(c.sb + " snowy bobcats"); add(keys, "+ " + out.join(", ")); });
+      d[3].forEach((a) => { keys = keys.filter((k) => a[1].indexOf(k) < 0).concat(a[0]); const c = comp(a[0]), out = []; if (c.ul) out.push(c.ul + " lynx without snow"); if (c.sb) out.push(c.sb + " snowy bobcats"); add(keys, "+ " + out.join(", ") + (a[1].length ? ", − " + a[1].length + " folder" + (a[1].length > 1 ? "s" : "") : "")); });
       const ch = vers.slice().reverse().find((v) => v.met) || vers.slice().sort((a, b) => b.found - a.found)[0], c = d[4] / 100;
       const pr = JULY.map((p) => [p, probOf(ch.m, p)]), fl = pr.filter((x) => x[1] >= c);
       const share = {}; d[8].forEach((t, k) => { share[k + 1] = { text: t }; });
-      const v1m = vers[0].m, tests = d[9][1].map((k) => { const p = ALLP[k], pr = probOf(v1m, p); return (pr >= 0.5) === isLynx(p); }), right = tests.filter(Boolean).length;
-      const audit = { hyp: d[9][0], right, total: tests.length, support: d[9][4], text: d[9][2] + " Field Kit got " + (tests.length - right) + " of " + tests.length + " wrong. " + d[9][3] }, card = { shortcut: d[10][0], why: d[10][1], rule: d[10][2] };
-      return { id: "s" + i, name: d[0], stage: 5, share, goal: d[1], pred: d[5], guess: d[6], top1: FN[topClue(vers[0].m.w)][1], comp1: comp(d[2]), n1: d[2].length, keys1: d[2], found1: vers[0].found, fa1: vers[0].fa, met1: vers[0].met, vers: vers.map((v) => ({ v: v.v, n: v.n, found: v.found, fa: v.fa, met: v.met, diff: v.diff })), chosen: ch.v, keysC: ch.keys, chosenRes: ch.found + " of 5 lynx · " + ch.fa + " false alarm" + (ch.fa === 1 ? "" : "s"), cutoff: d[4], flagged: fl.length, found: fl.filter((x) => x[0].cls === 3).length, fa: fl.filter((x) => x[0].cls === 2).length, missed: pr.filter((x) => x[1] < c && x[0].cls === 3).length, kitten: probOf(ch.m, JUL_KITS) >= c, audit, card };
+      const v1m = vers[0].m, tests = d[9][1].map((id) => testFolder(v1m, stationOf(id))), right = tests.reduce((a, t) => a + t.right, 0), tot = tests.reduce((a, t) => a + t.total, 0);
+      const HYPT = { snow: "Field Kit thinks snow means lynx.", place: "Field Kit looks at the background, not the cat.", cat: "Field Kit learned the cat's ears and paws." };
+      const audit = { hyp: HYPT[d[9][0]] || d[9][0], right, total: tot, support: d[9][4], text: d[9][2] + " Field Kit got " + (tot - right) + " of " + tot + " wrong. " + d[9][3] }, card = { shortcut: d[10][0], why: d[10][1], rule: d[10][2] };
+      return { id: "s" + i, name: d[0], stage: 5, share, goal: d[1], pred: d[5], guess: d[6], trap: vers[0].found < 5 && comp(d[2]).sl > comp(d[2]).ul, tr1: vers[0].m.snaps[vers[0].m.snaps.length - 1].right, comp1: comp(d[2]), n1: photosOf(d[2]), keys1: d[2], found1: vers[0].found, fa1: vers[0].fa, met1: vers[0].met, vers: vers.map((v) => ({ v: v.v, n: v.n, found: v.found, fa: v.fa, met: v.met, diff: v.diff })), chosen: ch.v, keysC: ch.keys, chosenRes: ch.found + " of 5 lynx · " + ch.fa + " false alarm" + (ch.fa === 1 ? "" : "s"), cutoff: d[4], flagged: fl.length, found: fl.filter((x) => x[0].cls === 3).length, fa: fl.filter((x) => x[0].cls === 2).length, missed: pr.filter((x) => x[1] < c && x[0].cls === 3).length, kitten: probOf(ch.m, JUL_KITS) >= c, audit, card };
     });
     return SAMPLE;
   }
@@ -1057,13 +1050,13 @@
   const PRED = { same: "Just as well", bitworse: "A little worse", worse: "Much worse" };
   const CP = {
     1: { done: "Field Kit 0.1 is trained", next: "Test it on new photos",
-      notes: () => { const c = comp(G.cur); return [["Your goal", goalTxt()], ["Training photos", (c.sl + c.ul) + " lynx, " + (c.sb + c.ub) + " bobcats"], ["Labels that matched Dr. Okafor", G.labRight + " of " + G.labTotal], ["Right on its own training photos", G.trainRight + " of " + G.train.length], ["Leans hardest on", FN[topClue(G.m1.w)][1]], ["You predicted it would lean on", G.featGuess != null ? FN[G.featGuess][1] : "?"]]; },
-      task: "Next, Field Kit sorts thirteen July photos it has never seen. How does your team think it will do?", opts: [["same", "Just as well as on its training photos."], ["bitworse", "A little worse."], ["worse", "Much worse."]] },
-    2: { done: "The July test", next: "Look inside and improve", nextNote: "Next class",
-      notes: () => [["Your goal", goalTxt()], ["Grown lynx found", G.try1.found + " of 5"], ["Bobcats called lynx", G.try1.fa + " of 7"], ["Goal met?", G.try1.met ? "Yes" : "No"], ["Our guess", G.guess ? "“" + G.guess + "”" : "?"]],
+      notes: () => { const c = comp(G.cur); return [["Your goal", goalTxt()], ["Training photos", (c.sl + c.ul) + " of lynx, " + (c.sb + c.ub) + " of bobcats"], ["Right on its own training photos", G.trainRight + " of " + G.m1.n]]; },
+      task: "Next, Field Kit sorts sixteen July photos it has never seen. How does your team think it will do?", opts: [["same", "Just as well as on its training photos."], ["bitworse", "A little worse."], ["worse", "Much worse."]] },
+    2: { done: "The July test", next: "Audit and improve", 
+      notes: () => [["Your goal", goalTxt()], ["Grown lynx found", G.try1.found + " of 5"], ["Bobcats called lynx", G.try1.fa + " of " + JBOB.length], ["Goal met?", G.try1.met ? "Yes" : "No"], ["Our guess", G.guess ? "“" + G.guess + "”" : "?"]],
       task: "Talk it over: how did the photos you chose shape what Field Kit learned? Be ready to compare with a team that got a different result." },
     3: { done: "Your best version", next: "Choose the line",
-      notes: () => { const c = comp(G.chosen.keys); return [["Versions trained", String(G.vers.length)], ["Version you chose", "v" + G.chosen.v + ": " + G.chosen.found + " of 5 lynx, " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s")], ["Its training photos", c.sl + " snowy lynx, " + c.ul + " other lynx, " + c.sb + " snowy bobcats, " + c.ub + " other bobcats"], ["Counts most now", G.m2.w.map((v, j) => [Math.abs(v), j]).sort((a, b) => b[0] - a[0]).slice(0, 3).map((x) => FN[x[1]][1]).join(", ")]]; },
+      notes: () => { const c = comp(G.chosen.keys); return [["Versions trained", String(G.vers.length)], ["Version you chose", "v" + G.chosen.v + ": " + G.chosen.found + " of 5 lynx, " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s")], ["Its training photos", c.sl + " of lynx in snow, " + c.ul + " of other lynx, " + c.sb + " of bobcats in snow, " + c.ub + " other bobcats"], ["Your audit folders", G.audit && G.audit.total ? (G.chosen.v === "0.1" ? "v0.1: " + G.audit.right + " of " + G.audit.total + " right" : (() => { const r = retest(G.m2); return "v0.1: " + G.audit.right + " of " + G.audit.total + " right · v" + G.chosen.v + ": " + r.right + " of " + r.total; })()) : "?"]]; },
       task: "Talk it over: which change made the biggest difference, and why do you think it did?" },
     4: { done: "Checked and pinned", next: "",
       notes: () => [["Your cut-off", Math.round((G.thr || 0.5) * 100) + "%"], ["Photos Dr. Okafor checked", String(G.flags || 0)], ["Lynx / false alarms", (G.found || 0) + " lynx, " + (G.fa || 0) + " false alarm" + (G.fa === 1 ? "" : "s")], ["The kittens", G.kitten ? "Found by Field Kit" : "Below your line"]] }
@@ -1095,8 +1088,8 @@
     });
     const disc = () => {
       const d = $("cDisc");
-      if (!sent || (inClass() && CL.open >= n + 1)) { d.innerHTML = ""; return; }
-      if (inClass()) {
+      if (!sent || (inClass() && !CL.demo && CL.open >= n + 1)) { d.innerHTML = ""; return; }
+      if (inClass() && !CL.demo) {
         d.innerHTML = CL.show === n ? '<div class="cpb"><div class="eyebrow">Class board · shared by your teacher</div><ol class="cpbq">' + S.qs.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ol>" + BOARD.render(n, CL.teams || [], { me: CL.team, spot: CL.spot }) + "</div>" : '<div class="cwait"><b>Your card is on the class board.</b> When the class is ready, your teacher leads the discussion and calls on each team’s presenter. Think about these:<ol class="cpbq">' + S.qs.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ol></div>";
       } else {
         const me = Object.assign(teamDoc(n), { id: "me", stage: n });
@@ -1191,7 +1184,7 @@
     G.done = true; mapDone = true; store.set("sp3-done", true); syncTeam(5);
     $("hud").hidden = true;
     const c1 = comp(G.vers[0].keys);
-    openPage('<div class="eyebrow">Activity complete</div><h2>Lynx are raising kittens on the ridge</h2><div class="season">Silver Pine · summer</div><ul style="margin:0;padding-left:20px;line-height:1.7"><li>Your goal: ' + esc(goalTxt()) + ".</li><li>You chose " + G.vers[0].n + " training photos (" + (c1.sl + c1.ul) + " lynx, " + (c1.sb + c1.ub) + " bobcats). Field Kit 0.1 leaned on " + FN[topClue(G.m1.w)][1].toLowerCase() + " and found " + G.try1.found + " of 5 lynx in July.</li><li>You trained " + G.vers.length + " versions and chose v" + G.chosen.v + ": " + G.chosen.found + " of 5 lynx, " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s") + ".</li><li>Cut-off " + Math.round(G.thr * 100) + "%: " + G.found + " lynx, " + G.fa + " false alarm" + (G.fa === 1 ? "" : "s") + " in July" + (G.summer != null ? ", and " + G.summer + " of the 350 summer photos sent to Dr. Okafor" : "") + ".</li><li>" + G.words.size + " new words in your notebook.</li></ul><div class=\"acts\"><button class=\"btn primary\" id=\"endCard\" type=\"button\">Our Field Kit card</button><button class=\"btn\" id=\"endNb\" type=\"button\">Open my notebook</button><button class=\"btn\" id=\"endToc\" type=\"button\">Back to the start</button></div>",
+    openPage('<div class="eyebrow">Activity complete</div><h2>Lynx are raising kittens on the ridge</h2><div class="season">Silver Pine · summer</div><ul style="margin:0;padding-left:20px;line-height:1.7"><li>Your goal: ' + esc(goalTxt()) + ".</li><li>You trained on " + G.vers[0].n + " photos (" + (c1.sl + c1.ul) + " of lynx, " + (c1.sb + c1.ub) + " of bobcats). Field Kit 0.1 got " + (G.trainRight === G.m1.n ? "all its training photos" : G.trainRight + " of " + G.m1.n + " training photos") + " right and found " + G.try1.found + " of 5 lynx in July.</li><li>You trained " + G.vers.length + " versions and chose v" + G.chosen.v + ": " + G.chosen.found + " of 5 lynx, " + G.chosen.fa + " false alarm" + (G.chosen.fa === 1 ? "" : "s") + ".</li><li>Cut-off " + Math.round(G.thr * 100) + "%: " + G.found + " lynx, " + G.fa + " false alarm" + (G.fa === 1 ? "" : "s") + " in July" + (G.summer != null ? ", and " + G.summer + " of the 350 summer photos sent to Dr. Okafor" : "") + ".</li><li>" + G.words.size + " new words in your notebook.</li></ul><div class=\"acts\"><button class=\"btn primary\" id=\"endCard\" type=\"button\">Our Field Kit card</button><button class=\"btn\" id=\"endNb\" type=\"button\">Open my notebook</button><button class=\"btn\" id=\"endToc\" type=\"button\">Back to the start</button></div>",
       polaroid(JUL_KITS, "SP-21 · July 29 · two lynx kittens"), () => {
         $("endNb").addEventListener("click", () => openNotebook("journal"));
         $("endCard").addEventListener("click", () => openCard(null, true));
@@ -1221,14 +1214,14 @@
     toast("Journal saved", "Ask Dr. Okafor to read it in your notebook", "word");
   });
   function facts() {
-    return G.m1 ? { labRight: G.labRight, labTotal: G.labTotal, n1: G.vers[0] ? G.vers[0].n : 0, comp1: G.vers[0] ? comp(G.vers[0].keys) : null, found1: G.try1 ? G.try1.found : 0, goal: goalTxt(), versions: G.vers.length, chosen: G.chosen ? G.chosen.v : null, found2: G.chosen ? G.chosen.found : null, top1: FN[topClue(G.m1.w)][1], cutoff: Math.round((G.thr || 0.5) * 100), flagged: G.flags || 0, found: G.found || 0, fa: G.fa || 0, kitten: !!G.kitten } : {};
+    return G.m1 ? { n1: G.vers[0] ? G.vers[0].n : 0, comp1: G.vers[0] ? comp(G.vers[0].keys) : null, found1: G.try1 ? G.try1.found : 0, goal: goalTxt(), versions: G.vers.length, chosen: G.chosen ? G.chosen.v : null, found2: G.chosen ? G.chosen.found : null, tr1: G.trainRight, trN: G.m1.n, cutoff: Math.round((G.thr || 0.5) * 100), flagged: G.flags || 0, found: G.found || 0, fa: G.fa || 0, kitten: !!G.kitten } : {};
   }
   async function askOkafor(entry, el, btn) {
     btn.disabled = true; el.hidden = false; el.textContent = "Dr. Okafor is reading…";
     const sample = await sampleP;
     if (sample) {
       const f = entry.facts || {};
-      const prompt = "You are Dr. Ada Okafor, a warm, plain-spoken wildlife biologist in a children's learning game about machine learning. A team of middle school students (" + entry.name + ") just finished an activity where they built Field Kit, a program that learns to tell Canada lynx from bobcats in trail-camera photos.\n\nWhat happened in their game: the team set a goal for Field Kit (" + f.goal + "), then chose and labeled " + f.n1 + " photos from the park's archive (" + f.labRight + " of " + f.labTotal + " labels matched the biologist). Their training photos had " + (f.comp1 ? f.comp1.sl + " lynx in snow, " + f.comp1.ul + " lynx without snow, " + f.comp1.sb + " bobcats in snow and " + f.comp1.ub + " bobcats without snow" : "a mix of photos") + ". Field Kit 0.1 leaned hardest on \"" + f.top1 + "\" and found " + f.found1 + " of 5 grown lynx in 13 new July photos. (The park's archive is mostly winter lynx photos, so many teams' first Field Kit learns the shortcut \"snow means lynx.\") They trained " + f.versions + " versions in all by changing the training photos and chose v" + f.chosen + ", which found " + f.found2 + " of 5 grown lynx. They chose a " + f.cutoff + "% confidence cut-off; " + f.flagged + " photos went to the biologist, " + f.found + " were lynx and " + f.fa + " were false alarms. Two lynx kittens were found" + (f.kitten ? " among the flagged photos." : " only because the biologist checked photos just under the cut-off.") + "\n\nThe team's journal:\nQ1: " + JQ[0] + "\nA1: " + (entry.answers[0] || "(left blank)") + "\nQ2: " + JQ[1] + "\nA2: " + (entry.answers[1] || "(left blank)") + "\nQ3: " + JQ[2] + "\nA3: " + (entry.answers[2] || "(left blank)") + "\n\nWrite a short handwritten note in the margin of their journal, as Dr. Okafor. 3 to 5 sentences, under 90 words, at a 6th-grade reading level. Speak to the team by their names once. Point to one specific thing they wrote that shows good thinking. If an answer shows a misunderstanding (for example, that the program understands or sees animals the way people do, or that a perfect training score means it works), gently correct it using the facts above. End with one curious question that makes them think further. No grades, no lists, no markdown, no emojis. Sign it \"— A.O.\"";
+      const prompt = "You are Dr. Ada Okafor, a warm, plain-spoken wildlife biologist in a children's learning game about machine learning. A team of middle school students (" + entry.name + ") just finished an activity where they built Field Kit, a program that learns to tell Canada lynx from bobcats in trail-camera photos.\n\nWhat happened in their game: the team set a goal for Field Kit (" + f.goal + "), then chose up to ten folders from the park's archive, which the biologist had already sorted by hand (each folder is one camera's photos of one kind of cat in one season), " + f.n1 + " photos in all. Their training photos had " + (f.comp1 ? f.comp1.sl + " lynx in snow, " + f.comp1.ul + " lynx without snow, " + f.comp1.sb + " bobcats in snow and " + f.comp1.ub + " bobcats without snow" : "a mix of photos") + ". Field Kit 0.1 got " + (f.tr1 === f.trN ? "all its training photos" : f.tr1 + " of " + f.trN + " training photos") + " right and found " + f.found1 + " of 5 grown lynx among 16 new July photos. (Most lynx photos in the park's archive have snow, so many teams' first Field Kit learns the shortcut \"snow means lynx.\" Field Kit cannot show the team what it learned; they found out only by testing it on new photos, so talk about what their tests showed.) They trained " + f.versions + " versions in all by changing the training photos and chose v" + f.chosen + ", which found " + f.found2 + " of 5 grown lynx. They chose a " + f.cutoff + "% confidence cut-off; " + f.flagged + " photos went to the biologist, " + f.found + " were lynx and " + f.fa + " were false alarms. Two lynx kittens were found" + (f.kitten ? " among the flagged photos." : " only because the biologist checked photos just under the cut-off.") + "\n\nThe team's journal:\nQ1: " + JQ[0] + "\nA1: " + (entry.answers[0] || "(left blank)") + "\nQ2: " + JQ[1] + "\nA2: " + (entry.answers[1] || "(left blank)") + "\nQ3: " + JQ[2] + "\nA3: " + (entry.answers[2] || "(left blank)") + "\n\nWrite a short handwritten note in the margin of their journal, as Dr. Okafor. 3 to 5 sentences, under 90 words, at a 6th-grade reading level. Speak to the team by their names once. Point to one specific thing they wrote that shows good thinking. If an answer shows a misunderstanding (for example, that the program understands or sees animals the way people do, or that a perfect training score means it works), gently correct it using the facts above. End with one curious question that makes them think further. No grades, no lists, no markdown, no emojis. Sign it \"— A.O.\"";
       try {
         const res = await sample(prompt, { modelTier: "quick", onText: ({ text }) => { el.textContent = text; } });
         entry.note = res.text.trim(); entry.noteBy = "claude"; store.set("sp3-journal", journal);
@@ -1240,8 +1233,8 @@
   }
   function localNote(e) {
     const [a1, a2, a3] = e.answers.map((s) => (s || "").toLowerCase()), out = [e.name + ","];
-    if (/same|already|seen|studied|new|never|memor|only those|those ten|training/.test(a1)) out.push("yes: ten out of ten only means Field Kit learned its own ten photos. New photos are the real test.");
-    else if (a1) out.push("here's the trick: Field Kit was graded on the same ten photos it studied. That's why the July photos were the real test.");
+    if (/same|already|seen|studied|new|never|memor|only those|those ten|training/.test(a1)) out.push("yes: a perfect score only means Field Kit learned its own training photos. New photos are the real test.");
+    else if (a1) out.push("here's the trick: Field Kit was graded on the same photos it studied. That's why the July photos were the real test.");
     if (/snow|background|ground|white|winter|grass|green/.test(a2)) out.push("You spotted the shortcut. It learned snow, not lynx, and new kinds of photos broke the pattern.");
     else if (a2) out.push("Remember the snowy bobcats? Field Kit learned snow, not lynx, until you gave it photos that broke the pattern.");
     if (/wrong|mistake|miss|sure|check|trust|kitten|alarm|proof|evidence/.test(a3)) out.push("And yes, it still makes mistakes, and the kittens were almost one of them.");
@@ -1326,30 +1319,30 @@
     const k1 = ["lynx_white", "lynx_walk", "lynx_ice", "lynx_snow", "bob_lawn", "bob_ledge", "bob_flowers", "bob_forest", "bob_pounce"];
     profile = Object.assign({}, profile, { name: "Maya & Theo" });
     G.goal = { find: 4, fa: 1 }; G.sel = k1.map((k) => [k, ALLP[k].cls]); G.cur = k1.slice(); G.train = k1.map(y);
-    G.labRight = 9; G.labTotal = 10; G.featGuess = Math.max(0, FN.findIndex((f) => /tuft/i.test(f[1]))); G.pred = "same";
-    const mkv = (ks, diff) => { const m = fitModel(ks.map(y), 800), e = evalModel(m); return { v: "0." + (G.vers.length + 1), keys: ks.slice(), m, n: ks.length, found: e.found, fa: e.fa, met: e.met, diff }; };
+    G.pred = "same";
+    const mkv = (ks, diff) => { const m = fitModel(ks.map(y), 800), e = evalModel(m); return { v: "0." + (G.vers.length + 1), keys: ks.slice(), m, n: photosOf(ks), found: e.found, fa: e.fa, met: e.met, diff }; };
     G.vers = [mkv(k1, "First version")]; G.m1 = G.vers[0].m; G.trainRight = G.m1.snaps[G.m1.snaps.length - 1].right;
     const e1 = evalModel(G.m1), pr = JULY.map((p) => probOf(G.m1, p));
     G.try1 = { found: e1.found, fa: e1.fa, met: e1.met, calls: pr.filter((x) => x >= 0.5).length, camBob: Math.min(99, Math.round((1 - probOf(G.m1, JUL_CAM)) * 100)), camMiss: probOf(G.m1, JUL_CAM) < 0.5 };
-    G.guess = "We think it only learned what lynx look like in winter.";
-    G.share = { 1: { text: "clearest lynx we could find, all winter" }, 2: { text: "It thinks white snow means lynx." } };
+    G.guess = "We think it only learned what lynx look like in the snow.";
+    G.share = { 1: { text: "clearest lynx we could find, all with snow" }, 2: { text: "It thinks white snow means lynx." } };
     if (stage === "why") return;
-    const tk = ["bob_snowwalk", "bob_gray", "lynx_road", "lynx_face"], tr = tk.map((k) => (probOf(G.m1, ALLP[k]) >= 0.5) === isLynx(ALLP[k])).filter(Boolean).length;
-    G.audit = { hyp: "snow", keys: tk, right: tr, total: tk.length, support: "yes", text: "We tested two winter bobcats and two summer lynx. Field Kit got " + (tk.length - tr) + " of " + tk.length + " wrong. So it learned snow, not lynx." };
-    G.share[3] = { text: "added summer lynx, then snowy bobcats. v0.3 found all 5" };
-    const k2 = k1.concat(["lynx_road", "lynx_face"]), k3 = k2.concat(["bob_face", "bob_gray"]);
-    G.vers.push(mkv(k2, "+ 2 lynx without snow")); G.vers.push(mkv(k3, "+ 2 snowy bobcats")); G.cur = k3.slice();
+    const tk = ["sl", "wb"], tt = tk.map((id) => testFolder(G.m1, stationOf(id))), tr = tt.reduce((a, t) => a + t.right, 0), tn = tt.reduce((a, t) => a + t.total, 0);
+    G.audit = { hyp: "We think Field Kit learned that snow means lynx.", keys: tk, right: tr, total: tn, byFolder: tt.map((t, i) => ({ id: tk[i], name: stationOf(tk[i]).name, right: t.right, total: t.total })), support: "yes", text: "We tested lynx without snow and bobcats in snow from the research station. Field Kit got " + (tn - tr) + " of " + tn + " wrong. So it learned snow, not lynx." };
+    G.share[3] = { text: "swapped in summer lynx, then snowy bobcats. v0.3 found all 5" };
+    const k2 = k1.filter((k) => k !== "lynx_ice").concat(["lynx_rocks", "lynx_log"]), k3 = k2.filter((k) => k !== "bob_forest" && k !== "bob_pounce").concat(["bob_rock", "bob_snowrock"]);
+    G.vers.push(mkv(k2, "+ 2 lynx folders without snow, − 1 in snow")); G.vers.push(mkv(k3, "+ 2 bobcat folders in snow, − 2 without snow")); G.cur = k3.slice();
     G.chosen = G.vers[2]; G.m2 = G.chosen.m; G.fix = { found: G.chosen.found, fa: G.chosen.fa, v: G.chosen.v, n: G.chosen.n };
     G.thr = 0.5; G.ranked = JULY.map((p) => ({ p, pr: probOf(G.m2, p) })).sort((a, b) => b.pr - a.pr);
     const fl = G.ranked.filter((r) => r.pr >= G.thr);
-    G.flags = fl.length; G.found = fl.filter((r) => isLynx(r.p)).length; G.fa = fl.length - G.found; G.missed = G.ranked.filter((r) => r.pr < G.thr && isLynx(r.p)).length; G.kitten = fl.some((r) => r.p.key === "lynx_kits");
+    G.flags = fl.length; G.found = fl.filter((r) => isLynx(r.p)).length; G.fa = fl.length - G.found; G.missed = G.ranked.filter((r) => r.pr < G.thr && isLynx(r.p)).length; G.kitten = fl.some((r) => r.p.key === "lynx_kits"); G.summer = SUMMER.filter((q) => sig(q.x, G.m2.w, G.m2.b) >= G.thr).length;
     G.share[4] = { text: "50%, missing a lynx is worse" };
-    G.card = { shortcut: "It learned that snow means lynx, because all our lynx photos were from winter.", why: "it found all 5 lynx. Missing a lynx is worse than giving Dr. Okafor extra photos.", rule: "Field Kit should never file a photo away when it is close to the line, because the kittens almost got missed." };
+    G.card = { shortcut: "It learned that snow means lynx, because all the lynx photos in our first version had snow.", why: "it found all 5 lynx. Missing a lynx is worse than giving Dr. Okafor extra photos.", rule: "Field Kit should never file a photo away when it is close to the line, because the kittens almost got missed." };
     G.stage = 4;
   }
   function presenter() {
     const P = document.createElement("div"); P.id = "presenter";
-    const J = [["Label photos", () => { demoFill("why"); openKit("data", () => {}); }], ["Train", () => { demoFill("why"); openKit("train", () => {}); }], ["Test on July", () => { demoFill("why"); openKit("try", () => {}); }],
+    const J = [["Choose photos", () => { demoFill("why"); openKit("data", () => {}); }], ["Train", () => { demoFill("why"); openKit("train", () => {}); }], ["Test on July", () => { demoFill("why"); openKit("try", () => {}); }],
       ["Discussion 2", () => { demoFill("why"); classStage(2, () => {}); }], ["Audit", () => { demoFill("why"); openKit("why", () => {}); }], ["Improve", () => { demoFill(); G.cur = G.vers[G.vers.length - 1].keys.slice(); openKit("fix", () => {}); }],
       ["Cut-off", () => { demoFill(); openKit("use", () => {}); }], ["Field Kit card", () => { demoFill(); openCard(() => {}); }], ["Teacher view", () => { if (window.TEACH && CL.db) window.TEACH.open(CL.db, () => {}); }]];
     P.innerHTML = '<button type="button" class="pt" aria-expanded="true">Presenter</button><div class="pj">' + J.map((j, i) => '<button type="button" data-i="' + i + '">' + esc(j[0]) + "</button>").join("") + "</div>";
@@ -1359,8 +1352,8 @@
   }
 
   /* ---------------- boot ---------------- */
-  window.__sp = { G: () => G, W, run, openKit, go, setQuest, JULY, ARCHIVE, ALLP, sampleTeams, demoFill, openCard, classStage, eyesUp };
-  window.SP_PHOTO = (k) => ALLP[k] || null;
+  window.__sp = { G: () => G, W, run, fitModel, evalModel, openKit, go, setQuest, JULY, ARCHIVE, ALLP, sampleTeams, demoFill, openCard, classStage, eyesUp };
+  window.SP_PHOTO = (k) => ALLP[k] || null; window.SP_BURST = BURST;
   titleScreen();
   if (window.SP_PREVIEW || /[?&]demo=1/.test(location.search) || location.hash === "#demo") presenter();
 })();

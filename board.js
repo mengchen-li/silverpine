@@ -5,44 +5,44 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var PRED = [["same", "Just as well"], ["bitworse", "A little worse"], ["worse", "Much worse"]];
   var STEPS = [
-    { t: "Class 1 · opening", h: "How can a computer learn?", gate: 1, open: "Open Part 1",
+    { t: "Opening · 5 min", h: "How can a computer learn?", gate: 1, open: "Open Part 1",
       qs: ["Think of an app or device that seems to learn. What examples might it have learned from?", "If you wanted a computer to tell these two cats apart, what would you give it?"],
       idea: "Today nobody writes rules for the computer. Each team will teach it with examples, and then find out what it really learned.",
-      notes: "Show the two photos (A is a lynx, B a bobcat) and take a few answers. Don't explain machine learning yet. Put the class code on the board so teams can join. Then open Part 1: teams set a goal, choose up to ten training photos from the park archive, label them and train Field Kit (about 20 minutes). Walk around and answer raised hands." },
-    { t: "Class discussion 1", h: "What did you teach Field Kit?", gate: 2, open: "Open Part 2",
+      notes: "Show the two photos (A is a lynx, B a bobcat) and take a few answers. Don't explain machine learning yet. Put the class code on the board so teams can join. Then open Part 1: teams set a goal, choose up to ten folders (about 300 photos) from the park archive, which Dr. Okafor has already sorted, and train Field Kit (about 12 minutes). Walk around and answer raised hands." },
+    { t: "Class discussion 1 · 5 min", h: "What did you teach Field Kit?", gate: 2, open: "Open Part 2",
       share: "Which photos did you choose, and why those?", kw: "e.g. clear photos, mostly winter, lots of bobcats…",
-      qs: ["Each team’s presenter: which photos did your team choose, and why those?", "Field Kit got its own training photos right. Does that mean it works?", "How will it do on thirteen photos it has never seen?"],
+      qs: ["Each team’s presenter: which photos did your team choose, and why those?", "Field Kit got its own training photos right. Does that mean it works?", "How will it do on sixteen July photos it has never seen?"],
       idea: "A machine learning model learns its rules from training data, and people choose that data. Doing well on its own training photos doesn’t prove it works.",
       notes: "Ask each team to choose a presenter, then call on three or four of them. Point out on the table that teams chose very different photos. Take the prediction poll before you show the chart, and ask for reasons. Don't say who is right. Then open Part 2: teams test Field Kit on new July photos and write a guess about what it learned (about 5 minutes)." },
-    { t: "Class discussion 2 · end of class 1", h: "Why did some Field Kits fail on new photos?", gate: 3, open: "Open Part 3 (class 2)",
+    { t: "Class discussion 2 · 5 min", h: "Why did some Field Kits fail on new photos?", gate: 3, open: "Open Part 3",
       share: "What do you think Field Kit actually learned?", kw: "e.g. snow, background, ear tufts…",
       qs: ["Which teams met their goal on the new photos? Which didn’t?", "Compare a team that met its goal with one that didn’t. How were their training photos different?", "What do you think each Field Kit actually learned?"],
       idea: "A model can learn a shortcut: a pattern that happens to fit its training data but isn’t the thing we meant. Testing on new data is the real test.",
-      notes: "This is the key comparison. Star one team that met its goal and one that didn't: their training photos appear side by side. Ask the class to find the difference (usually how many lynx were in snow). Read some guesses aloud without confirming them. End class 1 here; open Part 3 at the start of class 2: teams audit Field Kit in five steps, then ask other stations for photos and train new versions (about 20 minutes)." },
-    { t: "Class discussion 3", h: "What changed Field Kit?", gate: 4, open: "Open Part 4",
+      notes: "This is the key comparison. Star one team that met its goal and one that didn't: their training photos appear side by side. Ask the class to find the difference (usually how many lynx were in snow). Read some guesses aloud without confirming them. Then open Part 3: teams audit Field Kit in five steps, then go back to the archive and train new versions (about 10 minutes). If time is short, one hypothesis and one new version are enough." },
+    { t: "Class discussion 3 · 5 min", h: "What changed Field Kit?", gate: 4, open: "Open Part 4",
       share: "What did you change, and what happened?", kw: "e.g. added summer lynx, v0.2 found 3, more false alarms…",
       qs: ["Presenters: what did your audit test, and what did it show?", "What did your team change, and what happened?", "Did any change make Field Kit worse? Why might that be?", "Where else could a computer learn a shortcut like “snow means lynx”?"],
       idea: "Changing the training data changes the model. Good training data covers the situations the model will really meet, so the shortcut stops working.",
-      notes: "Ask two or three teams to walk through their version history. Name the idea: a shortcut is an easy pattern in the training data that isn't the thing we meant. If students need a start on the last question, offer an imagined case, such as a program that learned “dog” from photos mostly taken in parks. Then open Part 4: teams choose a cut-off and check Field Kit's picks (about 10 minutes)." },
-    { t: "Class discussion 4 · closing", h: "Who should decide?", gate: 5, open: "Wrap up",
+      notes: "Ask two or three teams to walk through their version history. Name the idea: a shortcut is an easy pattern in the training data that isn't the thing we meant. If students need a start on the last question, offer an imagined case, such as a program that learned “dog” from photos mostly taken in parks. Then open Part 4: teams choose a cut-off and check Field Kit's picks (about 5 minutes)." },
+    { t: "Class discussion 4 · closing, 8 min", h: "Who should decide?", gate: 5, open: "Wrap up",
       share: "Where did you put the line, and why?", kw: "e.g. 40%, missing a lynx is worse, Dr. Okafor’s time…",
       qs: ["What cut-off did your team choose? Which teams found the kittens?", "Which mistake costs more here: a false alarm or a missed lynx?", "Should Field Kit ever make the final call by itself?", "What do you know now about how AI learns that you didn’t know before?"],
       idea: "A model gives a score, not an answer. People decide how to use it, and every choice trades one kind of mistake for another.",
-      notes: "Connect each team's cut-off to whether they caught the kittens. There is no single right number; push for reasons tied to the story. Close by naming the three ideas from both classes: models learn from the data people choose; the real test is new data; people decide how much to trust a model. Then press Wrap up: every team sees the takeaway and makes its Field Kit card, which you can read under Field Kit cards." }
+      notes: "Connect each team's cut-off to whether they caught the kittens. There is no single right number; push for reasons tied to the story. Close by naming the three ideas from today: models learn from the data people choose; the real test is new data; people decide how much to trust a model. Then press Wrap up: every team sees the takeaway and makes its Field Kit card (about 3 minutes), which you can read under Field Kit cards." }
   ];
 
   /* What the teacher does while teams work on each part. Indexed by part number (1–4). */
   var WORK = {
-    1: { min: 20, where: "Walk the room. Start with any raised hand, then visit every team once before anyone reaches the discussion screen.",
-      look: ["Every teammate labels at least two photos and names the field mark out loud.", "Teams that pick only the clearest lynx photos. Don't correct them: this is the mistake the lesson is built on.", "Teams arguing about a label. That's good: ask Dr. Okafor's question, “Which field mark did you use?”", "A team that labels a deer or an empty frame as a cat. Ask: “What is Field Kit for?” It tells lynx from bobcat, so photos with no cat are marked Not a cat."],
-      ask: ["Why did you choose these photos and not others?", "Before you train: which bar do you think will grow biggest? Write it down."] },
+    1: { min: 12, where: "Walk the room. Start with any raised hand, then visit every team once before anyone reaches the discussion screen.",
+      look: ["Every teammate chooses at least two folders and says why out loud.", "Teams that pick only the clearest lynx photos. Don't correct them: this is the mistake the lesson is built on.", "Teams that use the season filter or count how many lynx folders have snow. Ask what they noticed.", "Teams that fill all ten slots without a reason. Ask which folder they would drop and why."],
+      ask: ["Why did you choose these photos and not others?", "Before you train: from these photos alone, how would you describe a lynx? A bobcat?"] },
     2: { min: 5, where: "Stand where you can see most screens. This part is short; your job is to read guesses and pick the two teams to star.",
       look: ["Teams whose Field Kit missed lynx on new photos. Ask them to write a guess even if they're unsure.", "A team that met its goal and a team that didn't, with different training photos. Those are your starred pair for the next discussion."],
       ask: ["What do you think Field Kit actually learned from your photos?", "Is that a mark on the cat, or something about the photo?"] },
-    3: { min: 20, where: "Sit with one team at a time for two or three minutes. Visit flagged teams first.",
-      look: ["Hypotheses that are sentences someone could test.", "Teams that only choose test photos that will confirm their guess. Ask which photo could prove them wrong.", "Teams retraining over and over without saying what they changed."],
-      ask: ["Which test photo would prove your hypothesis wrong?", "What did you change in v0.2, and what do you expect to happen?", "Did any change make Field Kit worse? Why might that be?"] },
-    4: { min: 10, where: "Listen in on how teams agree on one number. You are listening for reasons, not numbers.",
+    3: { min: 10, where: "Sit with one team at a time for two or three minutes. Visit flagged teams first.",
+      look: ["Hypotheses that are sentences someone could test.", "Teams that only choose test folders that will confirm their guess. Ask which folder could prove them wrong.", "Teams retraining over and over without saying what they changed."],
+      ask: ["Which test folder would prove your hypothesis wrong?", "What did you change in v0.2, and what do you expect to happen?", "Did any change make Field Kit worse? Why might that be?"] },
+    4: { min: 5, where: "Listen in on how teams agree on one number. You are listening for reasons, not numbers.",
       look: ["Each teammate picks a number alone before the team agrees.", "Reasons that name a cost: Dr. Okafor's time, or a lynx family nobody sees.", "Teams that chose a very high or very low line. Ask them to defend it in the discussion."],
       ask: ["Who on your team wanted a different number? Why?", "Which mistake costs Silver Pine more here?"] }
   };
@@ -78,8 +78,25 @@
   /* The Field Kit card: the thing each team makes. A model card a 7th grader can write. */
   function tally(keys) {
     var c = { sl: 0, ul: 0, sb: 0, ub: 0 };
-    (keys || []).forEach(function (k) { var p = window.SP_PHOTO && window.SP_PHOTO(k); if (!p) return; var sn = window.PH.feat(k)[0] > 0.3; if (p.cls === 3) c[sn ? "sl" : "ul"]++; else c[sn ? "sb" : "ub"]++; });
+    (keys || []).forEach(function (k) { var p = window.SP_PHOTO && window.SP_PHOTO(k); if (!p) return; var sn = window.PH.feat(k)[0] > 0.3; var w = window.SP_BURST ? window.SP_BURST(k) : 1; if (p.cls === 3) c[sn ? "sl" : "ul"] += w; else c[sn ? "sb" : "ub"] += w; });
     return c;
+  }
+  // Background of the training photos for each cat: things about where and when a photo was taken, not about the cat.
+  function bgTally(keys) {
+    var c = { l: [0, 0, 0, 0], b: [0, 0, 0, 0] };
+    (keys || []).forEach(function (k) { var p = window.SP_PHOTO && window.SP_PHOTO(k); if (!p) return; var f = window.PH.feat(k), w = window.SP_BURST ? window.SP_BURST(k) : 1, r = c[p.cls === 3 ? "l" : "b"]; r[0] += w; if (f[0] > 0.3) r[1] += w; if (f[1] > 0.3) r[2] += w; if (f[2] > 0.5) r[3] += w; });
+    return c;
+  }
+  function bgTable(keys, cls) {
+    var c = bgTally(keys), row = function (n, r) { return "<tr><th>" + n + "</th><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td></tr>"; };
+    return '<table class="' + (cls || "fkt") + '"><tr><th></th><th>all</th><th>snow</th><th>green plants</th><th>night</th></tr>' + row("Lynx", c.l) + row("Bobcat", c.b) + "</table>";
+  }
+  // Seasons of the training photos for each cat. Used on the card of a team that never ran into snow.
+  function seasonTable(keys) {
+    var S = ["winter", "spring", "summer", "fall"], c = { l: [0, 0, 0, 0, 0], b: [0, 0, 0, 0, 0] };
+    (keys || []).forEach(function (k) { var p = window.SP_PHOTO && window.SP_PHOTO(k); if (!p || !p.stamp) return; var m = +p.stamp.slice(5, 7), i = m === 12 || m <= 2 ? 0 : m <= 5 ? 1 : m <= 8 ? 2 : 3, w = window.SP_BURST ? window.SP_BURST(k) : 1, r = c[p.cls === 3 ? "l" : "b"]; r[0] += w; r[i + 1] += w; });
+    var row = function (n, r) { return "<tr><th>" + n + "</th>" + r.map(function (v) { return "<td>" + v + "</td>"; }).join("") + "</tr>"; };
+    return '<table class="fkt"><tr><th></th><th>all</th>' + S.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr>" + row("Lynx", c.l) + row("Bobcat", c.b) + "</table>";
   }
   function cardHTML(t, o) {
     o = o || {};
@@ -88,11 +105,11 @@
     return '<article class="fkcard' + (o.small ? " small" : "") + '"><header><div><div class="fkk">Field Kit card · Silver Pine wildlife program</div><h3>' + esc(t.name || "Our team") + '</h3></div><div class="fkstamp">v' + esc(t.chosen || "0.1") + "<small>in use</small></div></header>" +
       '<div class="fkjob"><b>Job:</b> tell lynx from bobcat in photos of wild cats. Photos with no wild cat are set aside first. A person checks every photo it flags.</div>' +
       '<div class="fkgrid"><section><h4>1 · Our goal</h4><p>' + (t.goal ? "Find at least " + t.goal.find + " of 5 lynx, at most " + t.goal.fa + " false alarm" + (t.goal.fa === 1 ? "" : "s") : "?") + "</p></section>" +
-      '<section><h4>2 · What it learned from</h4><table class="fkt"><tr><th></th><th>snow</th><th>no snow</th></tr><tr><th>Lynx</th><td>' + c.sl + "</td><td>" + c.ul + "</td></tr><tr><th>Bobcat</th><td>" + c.sb + "</td><td>" + c.ub + "</td></tr></table></section>" +
+      '<section><h4>2 · What it learned from (photos)</h4>' + (t.trap === false ? seasonTable(t.keysC || t.keys1 || []) : bgTable(t.keysC || t.keys1 || [])) + "</section>" +
       '<section><h4>3 · Our audit</h4><p>' + blank(a && a.text, "Write what you tested and what happened.") + (a && a.total ? ' <span class="fkn">(' + a.right + " of " + a.total + " test photos right)</span>" : "") + "</p></section>" +
       '<section><h4>4 · The shortcut we found</h4><p>' + blank(k.shortcut, "What easy pattern did Field Kit learn first?") + "</p></section>" +
       '<section class="wide"><h4>5 · Versions</h4><div class="fkv">' + (vs.length ? vs.map(function (v) { return '<span class="' + (String(v.v) === String(t.chosen) ? "on" : "") + '"><b>v' + esc(v.v) + "</b> " + v.found + "/5 lynx · " + v.fa + " false alarm" + (v.fa === 1 ? "" : "s") + "</span>"; }).join("<i>→</i>") : "?") + '</div><p><b>We use v' + esc(t.chosen || "?") + " because</b> " + blank(k.why, "…") + "</p></section>" +
-      '<section><h4>6 · How people use it</h4><p>Cut-off <b>' + (t.cutoff != null ? t.cutoff + "%" : "?") + "</b>: " + (t.cutoff != null ? (t.found || 0) + " lynx, " + (t.fa || 0) + " false alarm" + (t.fa === 1 ? "" : "s") + ", kittens " + (t.kitten ? "found" : "missed") : "") + "</p></section>" +
+      '<section><h4>6 · How people use it</h4><p>Cut-off <b>' + (t.cutoff != null ? t.cutoff + "%" : "?") + "</b>: " + (t.cutoff != null ? (t.found || 0) + " lynx, " + (t.fa || 0) + " false alarm" + (t.fa === 1 ? "" : "s") + ", kittens " + (t.kitten ? "found" : "missed") + (t.summer != null ? ". Summer: " + t.summer + " of 350 photos to Dr. Okafor" : "") : "") + "</p></section>" +
       '<section><h4>7 · Our rule for people</h4><p>' + blank(k.rule, "Field Kit should never … because …") + "</p></section></div></article>";
   }
 
@@ -133,10 +150,10 @@
       '<div class="scards">' + withShare.filter(function (t) { return top.indexOf(t) < 0; }).map(one).join("") + "</div>";
   }
   var cp = function (c) { return c ? c.sl + " / " + c.ul + " / " + c.sb + " / " + c.ub : "?"; };
-  var KEY = '<p class="tvwait" style="font-size:13px">* lynx in snow / other lynx / bobcats in snow / other bobcats</p>';
+  var KEY = '<p class="tvwait" style="font-size:13px">* photos of lynx in snow / other lynx / bobcats in snow / other bobcats</p>';
   function data(n, here, o) {
-    if (n === 1) return '<h4>How will Field Kit do on new photos?</h4>' + bars(PRED.map(function (p) { return [p[1], here.filter(function (t) { return t.pred === p[0]; }).length]; }), here.length) + '<h4>Training photos each team chose</h4>' + table(["Team", "Photos", "Training photos*", "Leans on"], here.map(function (t) { return [t, t.name, t.n1, cp(t.comp1), t.top1]; }), o) + KEY;
-    if (n === 2) return '<h4>The test on new photos</h4>' + table(["Team", "Goal (lynx / false alarms)", "Training photos*", "Lynx found", "False alarms", "Goal met"], here.map(function (t) { return [t, t.name, t.goal ? t.goal.find + " / " + t.goal.fa : "?", cp(t.comp1), t.found1 + " of 5", t.fa1 + " of 7", t.met1 ? "Yes" : "No"]; }), o) + KEY;
+    if (n === 1) return '<h4>How will Field Kit do on new photos?</h4>' + bars(PRED.map(function (p) { return [p[1], here.filter(function (t) { return t.pred === p[0]; }).length]; }), here.length) + '<h4>Training photos each team chose</h4>' + table(["Team", "Photos", "Training photos*", "Right on training photos"], here.map(function (t) { return [t, t.name, t.n1, cp(t.comp1), t.tr1 != null ? t.tr1 + " of " + t.n1 : "–"]; }), o) + KEY;
+    if (n === 2) return '<h4>The test on new photos</h4>' + table(["Team", "Goal (lynx / false alarms)", "Training photos*", "Lynx found", "False alarms", "Goal met"], here.map(function (t) { return [t, t.name, t.goal ? t.goal.find + " / " + t.goal.fa : "?", cp(t.comp1), t.found1 + " of 5", t.fa1 + " of 10", t.met1 ? "Yes" : "No"]; }), o) + KEY;
     if (n === 3) return '<h4>Each team’s versions</h4>' + table(["Team", "Versions", "Using"], here.map(function (t) { return [t, t.name, (t.vers || []).map(function (v) { return "v" + v.v + ": " + v.found + "/5, " + v.fa + " FA" + (v.met ? " ✓" : ""); }).join("  →  "), t.chosen ? "v" + t.chosen : "?"]; }), o);
     var dots = here.filter(function (t) { return t.cutoff != null; });
     return '<h4>Each team’s cut-off</h4><div class="tvline"><div class="ax"><span>0%</span><span>50%</span><span>100%</span></div><div class="tk">' + dots.map(function (t, i) { return '<span class="dot' + (o.me && t.id === o.me ? " me" : "") + '" style="left:' + t.cutoff + "%;bottom:" + (4 + (i % 4) * 26) + 'px" title="' + esc(t.name) + '">' + esc(t.cutoff) + "</span>"; }).join("") + "</div></div>" + table(["Team", "Cut-off", "Lynx found", "False alarms", "Lynx below the line", "Kittens"], dots.map(function (t) { return [t, t.name, t.cutoff + "%", t.found, t.fa, t.missed, t.kitten ? "Found" : "Missed"]; }), o);
@@ -151,5 +168,5 @@
     if (!here.length) return '<p class="tvwait">Nothing yet. Teams appear here as they finish Part ' + n + ".</p>";
     return '<h4>Share cards</h4>' + cards(here, n, o) + data(n, here, o);
   }
-  window.BOARD = { STEPS: STEPS, render: render, esc: esc, WORK: WORK, visits: visits, pair: pair, cardHTML: cardHTML, HYPN: HYPN };
+  window.BOARD = { bgTable: bgTable, STEPS: STEPS, render: render, esc: esc, WORK: WORK, visits: visits, pair: pair, cardHTML: cardHTML, HYPN: HYPN };
 })();

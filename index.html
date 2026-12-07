@@ -739,12 +739,28 @@ table.bal td.low { background: rgba(217,166,72,.18); }
 .dfil > span { font-size: 13.5px; color: var(--paper-mute); margin-right: 2px; }
 .dtabs .btn[aria-pressed="true"], .dfil .btn[aria-pressed="true"] { background: var(--pine); color: var(--paper); border-color: var(--pine); }
 .dsrc { margin: 0; font-size: 14px; }
+.rv .ftag { font-size: 12.5px; font-weight: 800; padding: 2px 8px 0; letter-spacing: .02em; }
+.rv .ftag.l { color: var(--lynx); } .rv .ftag.b { color: var(--bobcat); }
+.rv .yn button:only-child { grid-column: 1 / -1; }
+.fthumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.fthumbs .cf { aspect-ratio: 1 / 1; border-radius: 0; }
+.apool.fold { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.rv.fold .fk.ok { color: var(--ok); } .rv.fold .fk.bad { color: var(--bad); }
 .rv.in { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine); }
 .dset { position: sticky; top: 0; }
 .dgrp { display: grid; gap: 6px; }
 .dgrp b { font-size: 14px; }
 .dths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; min-height: 30px; }
 .dth .cf { border-radius: 4px; }
+.dths.big { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.review.mini { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.review.mini .meta { font-size: 12.5px; padding: 6px 8px 0; color: var(--paper-mute); }
+.tgraph { width: 100%; height: auto; display: block; }
+.tgraph .gl { stroke: rgba(45,42,32,.12); stroke-width: 1; }
+.tgraph .ax { stroke: rgba(45,42,32,.45); stroke-width: 1.2; }
+.tgraph .tk, .tgraph .tl { font-family: var(--font-mono); font-size: 11px; fill: var(--paper-mute); }
+.tgraph .ln { fill: none; stroke: var(--pine); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.tgraph .pt { fill: var(--rust); }
 .gopts { display: grid; gap: 8px; }
 .gopts .choice[aria-pressed="true"] { background: var(--pine); color: var(--paper); border-color: var(--pine); }
 .gopts .choice[aria-pressed="true"]::before { color: var(--ochre); }
@@ -879,6 +895,7 @@ table.vlog th { font: 500 11.5px/1.4 var(--font-mono); color: var(--paper-mute);
 .astep li.done { border-style: solid; border-color: var(--moss); color: #3d5a2e; }
 .astep li.done b { background: var(--moss); border-color: var(--moss); color: #fff; }
 @media (max-width: 760px) { .astep { grid-template-columns: repeat(5, auto); overflow-x: auto; } .astep li { white-space: nowrap; } }
+.atxt { width: 100%; box-sizing: border-box; min-height: 64px; resize: vertical; border: 1.5px solid rgba(45,42,32,.25); background: #fffdf4; border-radius: 8px; padding: 8px 10px; font-family: inherit; font-size: 16px; line-height: 1.4; margin: 10px 0 6px; }
 .astage { position: relative; padding-left: 60px; border-left: 5px solid var(--ochre); animation: rise .35s ease-out; }
 .anum { position: absolute; left: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--ochre); color: #fff; display: grid; place-items: center; font: 700 17px var(--font-display); }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -1018,8 +1035,8 @@ table.vlog th { font: 500 11.5px/1.4 var(--font-mono); color: var(--paper-mute);
   <div id="journal" class="ov" hidden><div class="paper">
     <div class="eyebrow">Junior Ranger field journal · Silver Pine NP</div>
     <h2>End of chapter 1</h2>
-    <div><label for="j1">Field Kit got all ten training photos right, then missed the lynx in July. How can both be true?</label><textarea id="j1" placeholder="It was only tested on..."></textarea></div>
-    <div><label for="j2">What did Field Kit really learn from your first ten photos, and how did you fix it?</label><textarea id="j2" placeholder="It learned that..."></textarea></div>
+    <div><label for="j1">Field Kit did well on its own training photos. Why isn’t that enough to trust it?</label><textarea id="j1" placeholder="It was only tested on..."></textarea></div>
+    <div><label for="j2">What did your first Field Kit really learn from the photos you chose, and what did you change?</label><textarea id="j2" placeholder="It learned that..."></textarea></div>
     <div><label for="j3">Field Kit picks photos and Dr. Okafor checks them. Why not let Field Kit decide by itself?</label><textarea id="j3" placeholder="Because..."></textarea></div>
     <div class="row"><span class="msg" id="jmsg"></span><button class="btn primary" id="jsave" type="button">Save to my notebook</button></div>
   </div></div>
