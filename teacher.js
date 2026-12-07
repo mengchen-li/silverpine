@@ -90,7 +90,7 @@
   // Every team's Field Kit card, with what to look for when reading them.
   function cardsView() {
     var withC = teams.filter(function (t) { return t.card; });
-    return '<main class="tvmain tvcardsv"><div class="eyebrow">Handed in at the end of class 2</div><h2>Field Kit cards</h2><div class="tvnote"><b>Reading the cards (about 2 minutes each):</b> Does the training data cover snow and no snow for both cats? Did the audit choose test photos that could prove the hypothesis wrong? Is the version choice explained by the team’s goal? Does the rule for people name a cost of a mistake? Use the cards for a gallery walk next class, or as the exit ticket.</div><div class="row"><button class="btn small" type="button" id="tvPrint">Print all cards</button></div>' +
+    return '<main class="tvmain tvcardsv"><div class="eyebrow">Handed in at the end of class</div><h2>Field Kit cards</h2><div class="tvnote"><b>Reading the cards (about 2 minutes each):</b> Does the training data cover snow and no snow for both cats? Did the audit choose test photos that could prove the hypothesis wrong? Is the version choice explained by the team’s goal? Does the rule for people name a cost of a mistake? Use the cards for a gallery walk next class, or as the exit ticket.</div><div class="row"><button class="btn small" type="button" id="tvPrint">Print all cards</button></div>' +
       (withC.length ? '<div class="tvcardgrid">' + withC.map(function (t) { return B.cardHTML(t, { small: true }); }).join("") + "</div>" : '<p class="tvwait">Cards appear here as teams hand them in.</p>') + "</main>";
   }
 
