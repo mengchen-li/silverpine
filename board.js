@@ -11,9 +11,9 @@
       notes: "Show the two photos (A is a lynx, B a bobcat) and take a few answers. Don't explain machine learning yet. Put the class code on the board so teams can join. Then open Part 1: teams set a goal, choose up to ten folders (about 300 photos) from the park archive, which Dr. Okafor has already sorted, and train Field Kit (about 11 minutes). Walk around and answer raised hands." },
     { t: "Class discussion 1 · 5 min", h: "What did you teach Field Kit?", gate: 2, open: "Open Part 2",
       share: "Which photos did you choose, and why those?", kw: "e.g. clear photos, mostly winter, lots of bobcats…",
-      qs: ["Each team’s presenter: which photos did your team choose, and why those?", "Field Kit got its own training photos right. Does that mean it works?", "How will it do on the sixteen test photos, which it has never seen?"],
+      qs: ["Each team’s presenter: which photos did your team choose, and why those?", "Field Kit got its own training photos right. Does that mean it works?", "How will it do on the sixteen July photos, which it has never seen?"],
       idea: "A machine learning model learns its rules from training data, and people choose that data. Doing well on its own training photos doesn’t prove it works.",
-      notes: "Ask each team to choose a presenter, then call on three or four of them. Point out on the table that teams chose very different photos. Take the prediction poll before you show the chart, and ask for reasons. Don't say who is right. Then open Part 2: teams test Field Kit on the test photos and write a guess about what it learned (about 5 minutes)." },
+      notes: "Ask each team to choose a presenter, then call on three or four of them. Point out on the table that teams chose very different photos. Take the prediction poll before you show the chart, and ask for reasons. Don't say who is right. Then open Part 2: teams test Field Kit on the July photos and write a guess about what it learned (about 5 minutes)." },
     { t: "Class discussion 2 · 5 min", h: "Why did teams get different results?", gate: 3, open: "Open Part 3",
       share: "What do you think Field Kit actually learned?", kw: "e.g. snow, background, ear tufts…",
       qs: ["How did the results on the new photos differ between teams?", "Look at two teams with different results. How were their training photos different?", "What do you think each Field Kit actually learned?"],
@@ -21,7 +21,7 @@
       notes: "This is the key comparison. Star two teams with different results: their training photos appear side by side. Ask the class to find the difference (usually how many lynx were in snow). Read some guesses aloud without confirming them. Then press Pair teams (under the questions) and read the pairs aloud. Explain that auditors test a model from the outside, so no team audits its own Field Kit. Open Part 3: each team audits its partner's Field Kit in five steps, reads the report on its own Field Kit, and trains new versions (about 13 minutes)." },
     { t: "Class discussion 3 · 5 min", h: "What did the audits find?", gate: 4, open: "Open Part 4",
       share: "What did your audit find? What did you change after reading the report on your Field Kit?", kw: "e.g. Lynx · green plants 3 of 32 right, added summer lynx, v0.2 found 5…",
-      qs: ["Auditors: what was your hypothesis, which folders did you choose, and what happened?", "Builders: what did you change after reading the report? Did it help on the test photos?", "How did the training photos shape what each Field Kit learned?", "Where else could a computer learn the wrong pattern, like “snow means lynx”?"],
+      qs: ["Auditors: what was your hypothesis, which folders did you choose, and what happened?", "Builders: what did you change after reading the report? Did it help on the July photos?", "How did the training photos shape what each Field Kit learned?", "Where else could a computer learn the wrong pattern, like “snow means lynx”?"],
       idea: "What a model learns depends on its training data. An audit from outside can show what a model really learned, and changing the training data changes what it learns.",
       notes: "Star a pair: the auditors present their hypothesis and results first, then the builders explain how they responded. Two or three pairs are enough. Ask how the choice of training photos shaped what each Field Kit learned. If students need a start on the last question, offer an imagined case, such as a program that learned “dog” from photos mostly taken in parks. Then open Part 4: teams choose a cut-off and check Field Kit's picks (about 5 minutes)." },
     { t: "Class discussion 4 · closing, 6 min", h: "How should people use Field Kit?", gate: 5, open: "Wrap up",
@@ -37,7 +37,7 @@
       look: ["Every teammate chooses at least two folders and says why out loud.", "Teams that pick only the clearest lynx photos. Don't correct them: this is the mistake the lesson is built on.", "Teams that use the season filter or count how many lynx folders have snow. Ask what they noticed.", "Teams that fill all ten slots without a reason. Ask which folder they would drop and why."],
       ask: ["Why did you choose these photos and not others?", "Before you train: from these photos alone, how would you describe a lynx? A bobcat?"] },
     2: { min: 5, where: "Stand where you can see most screens. This part is short; your job is to read guesses and pick the two teams to star.",
-      look: ["Teams whose Field Kit missed lynx in the test photos. Ask them to write a guess even if they're unsure.", "Two teams with different results and different training photos. Those are your starred pair for the next discussion."],
+      look: ["Teams whose Field Kit missed lynx in the July photos. Ask them to write a guess even if they're unsure.", "Two teams with different results and different training photos. Those are your starred pair for the next discussion."],
       ask: ["What do you think Field Kit actually learned from your photos?", "Is that a mark on the cat, or something about the photo?"] },
     3: { min: 13, where: "Sit with one team at a time for two or three minutes. Visit flagged teams first.",
       look: ["Hypotheses that say what the other team's Field Kit will get wrong, and why.", "Auditors who choose only folders that will confirm their hypothesis. Ask which folders could show it is wrong.", "Builders reading the report on their Field Kit: what will they change first?", "Teams retraining over and over without saying what they changed."],
@@ -77,7 +77,7 @@
   }
 
   /* Audit pairs for Part 3. A pair audits each other; with an odd number of teams, three teams audit one another in turn.
-     Teams are ordered by how many lynx they found in the test, and the best is paired with the weakest, so a Field Kit
+     Teams are ordered by how many lynx they found in the July photos, and the best is paired with the weakest, so a Field Kit
      that worked is audited by a team whose Field Kit did not, and the other way round. Sample teams keep their own pairs. */
   var SPAIRS = [["Jun & Priya", "Noor & Eli"], ["Sam, Ana & Leo", "Kai & Ruby"]];
   function isSampleId(id) { return /^(s\d|demo-)/.test(String(id || "")); }
@@ -163,7 +163,7 @@
   }
   function fact(t, n) {
     if (n === 1) return t.comp1 ? t.n1 + " photos: " + (t.comp1.sl + t.comp1.ul) + " lynx (" + t.comp1.sl + " in snow), " + (t.comp1.sb + t.comp1.ub) + " bobcats (" + t.comp1.sb + " in snow)" : "";
-    if (n === 2) return t.found1 == null ? "" : "Test photos: " + t.found1 + " of 5 lynx found, " + t.fa1 + " false alarm" + (t.fa1 === 1 ? "" : "s") + " · goal " + (t.met1 ? "met" : "not met");
+    if (n === 2) return t.found1 == null ? "" : "July photos: " + t.found1 + " of 5 lynx found, " + t.fa1 + " false alarm" + (t.fa1 === 1 ? "" : "s") + " · goal " + (t.met1 ? "met" : "not met");
     if (n === 3) return (t.auditOf ? "Audited " + t.auditOf.of + ": " + t.auditOf.byFolder.map(function (f) { return f.name + " " + f.right + "/" + f.total; }).join(", ") + " · " : "") + (t.chosen ? (t.vers || []).length + " versions · using v" + t.chosen + ": " + (t.chosenRes || "") : "");
     if (n === 4) return t.cutoff == null ? "" : "Cut-off " + t.cutoff + "% · " + t.found + " lynx, " + t.fa + " false alarm" + (t.fa === 1 ? "" : "s") + " · kittens " + (t.kitten ? "found" : "missed");
     return "";
@@ -185,7 +185,7 @@
   var KEY = '<p class="tvwait" style="font-size:13px">* photos of lynx in snow / other lynx / bobcats in snow / other bobcats</p>';
   function data(n, here, o) {
     if (n === 1) return '<h4>How will Field Kit do on new photos?</h4>' + bars(PRED.map(function (p) { return [p[1], here.filter(function (t) { return t.pred === p[0]; }).length]; }), here.length) + '<h4>Training photos each team chose</h4>' + table(["Team", "Photos", "Training photos*", "Right on training photos"], here.map(function (t) { return [t, t.name, t.n1, cp(t.comp1), t.tr1 != null ? t.tr1 + " of " + t.n1 : "–"]; }), o) + KEY;
-    if (n === 2) return '<h4>The test</h4>' + table(["Team", "Goal (lynx / false alarms)", "Training photos*", "Lynx found", "False alarms", "Goal met"], here.map(function (t) { return [t, t.name, t.goal ? t.goal.find + " / " + t.goal.fa : "?", cp(t.comp1), t.found1 + " of 5", t.fa1 + " of 10", t.met1 ? "Yes" : "No"]; }), o) + KEY;
+    if (n === 2) return '<h4>The July photos</h4>' + table(["Team", "Goal (lynx / false alarms)", "Training photos*", "Lynx found", "False alarms", "Goal met"], here.map(function (t) { return [t, t.name, t.goal ? t.goal.find + " / " + t.goal.fa : "?", cp(t.comp1), t.found1 + " of 5", t.fa1 + " of 10", t.met1 ? "Yes" : "No"]; }), o) + KEY;
     if (n === 3) return '<h4>The audits</h4>' + table(["Team", "Audited", "Hypothesis", "Results"], here.filter(function (t) { return t.auditOf; }).map(function (t) { var A = t.auditOf; return [t, t.name, A.of, A.hyp, A.byFolder.map(function (f) { return f.name + ": " + f.right + " of " + f.total; }).join(" · ")]; }), o) + '<h4>Each team’s versions</h4>' + table(["Team", "Versions", "Using"], here.map(function (t) { return [t, t.name, (t.vers || []).map(function (v) { return "v" + v.v + ": " + v.found + "/5, " + v.fa + " FA" + (v.met ? " ✓" : ""); }).join("  →  "), t.chosen ? "v" + t.chosen : "?"]; }), o);
     var dots = here.filter(function (t) { return t.cutoff != null; });
     return '<h4>Each team’s cut-off</h4><div class="tvline"><div class="ax"><span>0%</span><span>50%</span><span>100%</span></div><div class="tk">' + dots.map(function (t, i) { return '<span class="dot' + (o.me && t.id === o.me ? " me" : "") + '" style="left:' + t.cutoff + "%;bottom:" + (4 + (i % 4) * 26) + 'px" title="' + esc(t.name) + '">' + esc(t.cutoff) + "</span>"; }).join("") + "</div></div>" + table(["Team", "Cut-off", "Lynx found", "False alarms", "Lynx below the line", "Kittens"], dots.map(function (t) { return [t, t.name, t.cutoff + "%", t.found, t.fa, t.missed, t.kitten ? "Found" : "Missed"]; }), o);
