@@ -17,7 +17,6 @@
       var sp = window.__sp; if (!sp || !sp.sampleTeams) return;
       var d = load();
       sp.sampleTeams().forEach(function (t, i) {
-        if (i === 0) return;
         var x = clone(t); x.cls = code; delete x.id; d["teams/demo-" + code + "-" + i] = x;
       });
       save(d);

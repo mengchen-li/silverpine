@@ -907,6 +907,24 @@ table.vlog th { font: 500 11.5px/1.4 var(--font-mono); color: var(--paper-mute);
 .apick[aria-pressed="true"]::after { content: "✓ test"; position: absolute; top: 8px; right: 8px; background: var(--pine); color: var(--paper); font: 700 12px var(--font-mono); padding: 3px 8px; border-radius: 999px; }
 .apick:disabled:not([aria-pressed="true"]) { opacity: .35; }
 .atag { display: block; padding: 6px 10px 8px; font: 500 12.5px var(--font-mono); color: var(--paper-mute); }
+/* peer audit: folders with a prediction, and the comparison table */
+.afold { background: #fff; border: 3px solid transparent; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.08); display: grid; align-content: start; }
+.afold.on { border-color: var(--pine); box-shadow: 0 0 0 4px rgba(46,75,66,.18); }
+.afold .fthumbs .cf, .rv.fold .fthumbs .cf { aspect-ratio: auto; height: 96px; }
+.afold .apred { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px 10px; }
+.afold .apred button { font: 600 13px var(--font-body); padding: 6px 4px; border-radius: 8px; border: 1.5px solid rgba(45,42,32,.25); background: #fffdf4; color: var(--paper-ink); cursor: pointer; }
+.afold .apred button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: var(--paper); }
+.afold .apred button:disabled { cursor: default; opacity: .6; }
+.afold .apred button[aria-pressed="true"]:disabled { opacity: 1; }
+table.acmp { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 6px; }
+table.acmp th, table.acmp td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+table.acmp th { font: 500 11.5px/1.4 var(--font-mono); color: var(--paper-mute); text-transform: uppercase; letter-spacing: .06em; }
+table.acmp td.y { color: #3d5a2e; font-weight: 700; }
+table.acmp td.n { color: var(--rust); font-weight: 700; }
+.arep { background: #fffdf4; border: 1.5px dashed rgba(46,75,66,.45); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.arep .ah { font: 700 11px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: #8a6a35; }
+.arep p { margin: 0; font: 500 calc(20px * var(--ts))/1.25 var(--font-hand); color: #1f3a5a; }
+.await { display: grid; gap: 10px; justify-items: start; }
 .rv.flagme { outline: 3px solid var(--rust); outline-offset: 2px; }
 /* the Field Kit card */
 #cardov { align-items: stretch; overflow: auto; }

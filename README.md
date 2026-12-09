@@ -1,8 +1,14 @@
 # Silver Pine
 
-A two-period classroom activity about how machines learn (EDUC 5162 final project, Mengchen Li).
-Teams of two or three build Field Kit, a model that tells Canada lynx from bobcats, audit it,
-improve it, decide how people should use it, and hand in a Field Kit card.
+A 60-minute classroom lesson about how machines learn (EDUC 5162 final project, Mengchen Li).
+Teams of two or three build Field Kit, a model that tells Canada lynx from bobcats, and test it on new photos.
+Then teams audit each other's Field Kits: each team audits its partner's model in five steps with eight
+research-station audit folders and gives the partner a report. Each team uses the report on its own Field Kit
+to train new versions, decides how people should use Field Kit, and hands in a Field Kit card.
+
+The teacher pairs teams for the audit in the Class view during class discussion 2 (opening Part 3 pairs any
+team that is not paired yet). A team working on its own, or a team the teacher could not pair, is paired with
+the sample team Maya & Theo, which audits its Field Kit in return.
 
 ## Addresses
 
